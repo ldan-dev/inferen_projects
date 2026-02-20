@@ -1,5 +1,5 @@
 # ==============================================================================
-# Funciones para Pruebas Chi-Cuadrada (χ²)
+#  Funciones para Pruebas Chi-Cuadrada (χ²)
 # Práctica #1: Implementación de Pruebas χ² mediante Programación en R
 #
 # Dependencias: R6, ggplot2 (se cargan desde main.R)
@@ -22,7 +22,8 @@
 #    necesarios para devolver el vector de probabilidades p_i.
 #    Distribuciones soportadas: Uniforme, Binomial, Poisson, Normal, Exponencial
 # ==============================================================================
-generar_probabilidades <- function(dist_type, params, categorias) {
+generar_probabilidades <- function(dist_type, params, categorias,
+                                   breaks = NULL, acumular_ultimo = FALSE) {
   k <- length(categorias)
   x <- as.numeric(categorias)
 
@@ -48,11 +49,12 @@ generar_probabilidades <- function(dist_type, params, categorias) {
     },
 
     # Distribución Normal: discretización mediante intervalos de la CDF
-    # P(x_i) ≈ Φ(upper_i) - Φ(lower_i) con puntos medios como límites
     "normal" = {
       if (is.null(params$mean) || is.null(params$sd))
         stop("Normal requiere parametros: mean y sd")
-      breaks <- c(-Inf, (x[-length(x)] + x[-1]) / 2, Inf)
+      if (is.null(breaks)) {
+        breaks <- c(-Inf, (x[-length(x)] + x[-1]) / 2, Inf)
+      }
       pnorm(breaks[-1], mean = params$mean, sd = params$sd) -
         pnorm(breaks[-(length(breaks))], mean = params$mean, sd = params$sd)
     },
@@ -61,8 +63,10 @@ generar_probabilidades <- function(dist_type, params, categorias) {
     "exponencial" = , "exponential" = {
       if (is.null(params$rate))
         stop("Exponencial requiere parametro: rate")
-      breaks <- c(x[1], (x[-length(x)] + x[-1]) / 2, Inf)
-      if (x[1] == 0) breaks[1] <- 0
+      if (is.null(breaks)) {
+        breaks <- c(x[1], (x[-length(x)] + x[-1]) / 2, Inf)
+        if (x[1] == 0) breaks[1] <- 0
+      }
       pexp(breaks[-1], rate = params$rate) -
         pexp(breaks[-(length(breaks))], rate = params$rate)
     },
@@ -70,6 +74,11 @@ generar_probabilidades <- function(dist_type, params, categorias) {
     stop(paste("Distribucion no reconocida:", dist_type,
                "\nOpciones validas: uniforme, binomial, poisson, normal, exponencial"))
   )
+
+  # Si la última categoría acumula todo lo restante (ej: "3 o mas")
+  if (acumular_ultimo && k > 1) {
+    probs[k] <- 1 - sum(probs[1:(k - 1)])
+  }
 
   # Normalizar para que las probabilidades sumen exactamente 1
   probs <- probs / sum(probs)
@@ -193,15 +202,83 @@ GoodnessOfFit <- R6Class("GoodnessOfFit",
     },
 
     # Ejecutar prueba de bondad de ajuste con distribución específica
+    # params_list: lista de parámetros (si se omiten se estiman de los datos)
     # n_params_estimated: número de parámetros estimados de los datos
-    fit_distribution = function(dist_type, params_list, n_params_estimated = NULL) {
+    fit_distribution = function(dist_type, params_list = list(),
+                                n_params_estimated = NULL, breaks = NULL,
+                                acumular_ultimo = FALSE) {
       self$dist_type <- dist_type
-      self$params <- params_list
       n <- sum(self$observed)
       k <- length(self$observed)
+      x <- as.numeric(self$categories)
+
+      # --- AUTO-ESTIMACIÓN DE PARÁMETROS ---
+      # Si no se proporcionan, se calculan de los datos observados
+      # (media ponderada, varianza ponderada, etc.)
+      n_estimated <- 0  # contador de parámetros estimados automáticamente
+
+      dtype <- tolower(dist_type)
+
+      if (dtype %in% c("poisson")) {
+        if (is.null(params_list$lambda)) {
+          params_list$lambda <- sum(x * self$observed) / n
+          n_estimated <- n_estimated + 1
+          cat(sprintf("  [Auto] lambda estimada = %.4f\n", params_list$lambda))
+        }
+      }
+
+      if (dtype %in% c("binomial")) {
+        if (is.null(params_list$size)) {
+          params_list$size <- max(x)
+          cat(sprintf("  [Auto] size (n) = %d (max categoria)\n", params_list$size))
+        }
+        if (is.null(params_list$prob)) {
+          media <- sum(x * self$observed) / n
+          params_list$prob <- media / params_list$size
+          n_estimated <- n_estimated + 1
+          cat(sprintf("  [Auto] prob estimada = %.4f (media/n)\n", params_list$prob))
+        }
+      }
+
+      if (dtype %in% c("normal")) {
+        media <- sum(x * self$observed) / n
+        varianza <- sum((x - media)^2 * self$observed) / (n - 1)
+        if (is.null(params_list$mean)) {
+          params_list$mean <- media
+          n_estimated <- n_estimated + 1
+          cat(sprintf("  [Auto] mean estimada = %.4f\n", params_list$mean))
+        }
+        if (is.null(params_list$sd)) {
+          params_list$sd <- sqrt(varianza)
+          n_estimated <- n_estimated + 1
+          cat(sprintf("  [Auto] sd estimada = %.4f\n", params_list$sd))
+        }
+      }
+
+      if (dtype %in% c("exponencial", "exponential")) {
+        if (is.null(params_list$rate)) {
+          media <- sum(x * self$observed) / n
+          if (media > 0) {
+            params_list$rate <- 1 / media
+          } else {
+            params_list$rate <- 1
+          }
+          n_estimated <- n_estimated + 1
+          cat(sprintf("  [Auto] rate estimada = %.4f (1/media)\n", params_list$rate))
+        }
+      }
+
+      self$params <- params_list
+
+      # Si no se especificó n_params_estimated, usar los que se estimaron
+      if (is.null(n_params_estimated)) {
+        n_params_estimated <- n_estimated
+      }
 
       # Generar vector de probabilidades p_i usando función modular
-      self$probs <- generar_probabilidades(dist_type, params_list, self$categories)
+      self$probs <- generar_probabilidades(dist_type, params_list, self$categories,
+                                           breaks = breaks,
+                                           acumular_ultimo = acumular_ultimo)
 
       # Calcular frecuencias esperadas: E_i = n * p_i
       self$expected <- self$probs * n
@@ -265,6 +342,47 @@ GoodnessOfFit <- R6Class("GoodnessOfFit",
 
       print(p)
       invisible(p)
+    },
+
+    # Tabla desglosada tipo examen: i | Oi | Pi | Ei | (O-E)^2/E
+    print_detail_table = function() {
+      k <- length(self$observed)
+      n <- sum(self$observed)
+
+      cat(sprintf("\n  %s\n", toupper(self$dist_type)))
+      cat("  -------------------------------------------------\n")
+      cat("   i   |  Oi  |  Pi     |  Ei     | (O-E)^2/E\n")
+      cat("  -------------------------------------------------\n")
+
+      sum_oi  <- 0
+      sum_pi  <- 0
+      sum_ei  <- 0
+      sum_chi <- 0
+
+      for (i in seq_len(k)) {
+        oi  <- self$observed[i]
+        pi  <- self$probs[i]
+        ei  <- self$expected[i]
+        chi_part <- (oi - ei)^2 / ei
+
+        # Alerta: * si Ei < 5, ! si Ei ~ 0
+        alerta <- ifelse(ei < 0.001, "!", ifelse(ei < 5, "*", " "))
+
+        sum_oi  <- sum_oi + oi
+        sum_pi  <- sum_pi + pi
+        sum_ei  <- sum_ei + ei
+        sum_chi <- sum_chi + chi_part
+
+        cat(sprintf("  %2d %s | %3d  | %.5f | %7.2f | %7.4f\n",
+                    i, alerta, oi, pi, ei, chi_part))
+      }
+
+      cat("  -------------------------------------------------\n")
+      cat(sprintf("  SUM  | %3d  | %.5f | %7.2f | %7.4f\n",
+                  as.integer(sum_oi), sum_pi, sum_ei, sum_chi))
+      cat("  -------------------------------------------------\n")
+      cat(sprintf("  Chi2 = %.4f   |   gl = %d\n", self$chisq_stat, self$df))
+      cat(sprintf("  (* = Ei < 5, puede afectar validez)\n"))
     }
   )
 )

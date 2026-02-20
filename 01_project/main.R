@@ -11,16 +11,15 @@
 # =============================================================================
 
 # Librerias fundamentales (requeridas por la practica)
-library(ggplot2)  # Visualizacion de datos con graficos de calidad
+library(ggplot2)  # Visualizacion con graficos de calidad
 library(here)     # Gestion de rutas relativas al proyecto
 
 # Libreria adicional justificada:
-# R6: Permite diseno orientado a objetos con clases R6, facilitando la
-#     encapsulacion modular de la logica estadistica y la reutilizacion
-#     de codigo entre distintos tipos de pruebas Chi-cuadrada.
+# R6: Diseno orientado a objetos con clases R6, facilitando encapsulacion
+#     modular de la logica estadistica y reutilizacion entre pruebas Chi^2.
 library(R6)
 
-# Modularidad: Importacion de funciones estadisticas desde Funciones/
+# Modularidad: Importacion de funciones desde Funciones/
 source(here("Funciones", "ChiSquareClasses.R"))
 
 # Crear directorio de Resultados si no existe
@@ -36,217 +35,368 @@ cat("================================================================\n")
 # =============================================================================
 cat("\n>> Cargando datasets desde Datos/...\n")
 
-# Dataset para bondad de ajuste (frecuencias observadas por categoria)
-datos_bondad <- read.csv(here("Datos", "dataset_prueba.csv"))
-cat(sprintf("  [OK] dataset_prueba.csv: %d categorias cargadas\n", nrow(datos_bondad)))
+# --- Bondad de ajuste ---
+ej1 <- read.csv(here("Datos", "ej1_uniforme.csv"))
+ej2 <- read.csv(here("Datos", "ej2_binomial.csv"))
+ej3 <- read.csv(here("Datos", "ej3_poisson.csv"))
+ej4 <- read.csv(here("Datos", "ej4_normal.csv"))
+ej5 <- read.csv(here("Datos", "ej5_exponencial.csv"))
 
-# Dataset para independencia (tabla de contingencia rxc)
-datos_indep <- read.csv(here("Datos", "datos_independencia.csv"), row.names = 1)
-cat(sprintf("  [OK] datos_independencia.csv: tabla %dx%d\n",
-            nrow(datos_indep), ncol(datos_indep)))
+# --- Independencia ---
+ej6 <- read.csv(here("Datos", "ej6_mercadotecnia.csv"), row.names = 1)
+ej7 <- read.csv(here("Datos", "ej7_sociologia.csv"), row.names = 1)
+ej8 <- read.csv(here("Datos", "ej8_medicina.csv"), row.names = 1)
 
-# Dataset para prueba 2x2 con verificacion de Yates
-datos_yates <- read.csv(here("Datos", "datos_yates.csv"), row.names = 1)
-cat(sprintf("  [OK] datos_yates.csv: tabla %dx%d\n",
-            nrow(datos_yates), ncol(datos_yates)))
+# --- Homogeneidad ---
+ej9  <- read.csv(here("Datos", "ej9_opinion.csv"), row.names = 1)
+ej10 <- read.csv(here("Datos", "ej10_streaming.csv"), row.names = 1)
+ej11 <- read.csv(here("Datos", "ej11_ensenanza.csv"), row.names = 1)
 
-# Dataset para homogeneidad (multiples poblaciones)
-datos_homog <- read.csv(here("Datos", "datos_homogeneidad.csv"), row.names = 1)
-cat(sprintf("  [OK] datos_homogeneidad.csv: tabla %dx%d (%d poblaciones)\n",
-            nrow(datos_homog), ncol(datos_homog), nrow(datos_homog)))
+cat("  [OK] 11 datasets cargados correctamente\n")
 
 # =============================================================================
-# 3. PRUEBAS DE BONDAD DE AJUSTE
-#    Realizacion sobre datos provenientes de al menos 3 contextos
-#    experimentales distintos (5 distribuciones: Poisson, Binomial,
-#    Normal, Uniforme, Exponencial)
+# =============================================================================
+#
+#   SECCION I: PRUEBAS DE BONDAD DE AJUSTE (Ejercicios 1-5)
+#   Cada ejercicio evalua una distribucion distinta
+#   Se genera tabla comparativa al final de cada ejercicio
+#
+# =============================================================================
+# =============================================================================
+cat("\n\n################################################################\n")
+cat("  SECCION I: PRUEBAS DE BONDAD DE AJUSTE                        \n")
+cat("################################################################\n")
+
+
+# =============================================================================
+# EJERCICIO 1: DISTRIBUCION UNIFORME
+# Casino - Imparcialidad de un dado electronico (600 lanzamientos)
+# H0: El dado es justo (distribucion uniforme p_i = 1/6)
 # =============================================================================
 cat("\n================================================================\n")
-cat("  SECCION 1: PRUEBAS DE BONDAD DE AJUSTE                       \n")
+cat("  Ej. 1: DISTRIBUCION UNIFORME - Dado de casino (n=600)\n")
 cat("================================================================\n")
+cat("  H0: Las frecuencias siguen una distribucion uniforme\n")
+cat("  H1: Las frecuencias NO siguen una distribucion uniforme\n")
 
-# Extraer datos observados
-obs_freq   <- datos_bondad$frecuencia
-categorias <- datos_bondad$categoria
-n_total    <- sum(obs_freq)
+obs1 <- ej1$frecuencia
+cat1 <- ej1$categoria
 
-# Estadisticos descriptivos de los datos
-media_obs <- sum(categorias * obs_freq) / n_total
-var_obs   <- sum((categorias - media_obs)^2 * obs_freq) / (n_total - 1)
-sd_obs    <- sqrt(var_obs)
+fit1 <- GoodnessOfFit$new(obs1, cat1)
+fit1$fit_distribution("uniforme")
+fit1$print_detail_table()
+fit1$print_results("Bondad de Ajuste - UNIFORME (Dado)")
+fit1$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej1_uniforme.png"))
 
-cat(sprintf("\n  Datos observados: n = %d\n", n_total))
-cat(sprintf("  Media muestral     : %.4f\n", media_obs))
-cat(sprintf("  Varianza muestral  : %.4f\n", var_obs))
-cat(sprintf("  Desviacion estandar: %.4f\n", sd_obs))
-cat(sprintf("  Categorias : %s\n", paste(categorias, collapse = ", ")))
-cat(sprintf("  Frecuencias: %s\n", paste(obs_freq, collapse = ", ")))
 
-# Lista para almacenar resultados de todas las distribuciones
-resultados_bondad <- list()
+# =============================================================================
+# EJERCICIO 2: DISTRIBUCION BINOMIAL
+# Genetica - Crias albinas en camadas de ratones
+# B(n=4, p=0.25), 100 camadas
+# H0: Los datos siguen B(4, 0.25)
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 2: DISTRIBUCION BINOMIAL - Crias albinas B(4, 0.25)\n")
+cat("================================================================\n")
+cat("  H0: Los datos siguen una distribucion Binomial(4, 0.25)\n")
+cat("  H1: Los datos NO siguen una distribucion Binomial(4, 0.25)\n")
 
-# --- 3.1 Distribucion POISSON ---
-cat(sprintf("\n--- Ajuste 1: POISSON (lambda = %.4f) ---\n", media_obs))
-fit_poisson <- GoodnessOfFit$new(obs_freq, categorias)
-fit_poisson$fit_distribution("poisson", list(lambda = media_obs),
-                             n_params_estimated = 1)
-fit_poisson$print_results("Bondad de Ajuste - POISSON")
-fit_poisson$plot_fit(guardar = TRUE,
-                     ruta = here("Resultados", "bondad_poisson.png"))
-resultados_bondad[["Poisson"]] <- fit_poisson
+obs2 <- ej2$frecuencia
+cat2 <- ej2$categoria
 
-# --- 3.2 Distribucion BINOMIAL ---
-n_binom <- max(categorias)
-p_binom <- media_obs / n_binom
-cat(sprintf("\n--- Ajuste 2: BINOMIAL (n = %d, p = %.4f) ---\n", n_binom, p_binom))
-fit_binomial <- GoodnessOfFit$new(obs_freq, categorias)
-fit_binomial$fit_distribution("binomial", list(size = n_binom, prob = p_binom),
-                              n_params_estimated = 2)
-fit_binomial$print_results("Bondad de Ajuste - BINOMIAL")
-fit_binomial$plot_fit(guardar = TRUE,
-                      ruta = here("Resultados", "bondad_binomial.png"))
-resultados_bondad[["Binomial"]] <- fit_binomial
+fit2 <- GoodnessOfFit$new(obs2, cat2)
+# Parametros dados en el problema: n=4, p=0.25
+fit2$fit_distribution("binomial",
+                      list(size = 4, prob = 0.25),
+                      n_params_estimated = 0)
+fit2$print_detail_table()
+fit2$print_results("Bondad de Ajuste - BINOMIAL (Ratones)")
+fit2$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej2_binomial.png"))
 
-# --- 3.3 Distribucion NORMAL ---
-cat(sprintf("\n--- Ajuste 3: NORMAL (mu = %.4f, sigma = %.4f) ---\n",
-            media_obs, sd_obs))
-fit_normal <- GoodnessOfFit$new(obs_freq, categorias)
-fit_normal$fit_distribution("normal", list(mean = media_obs, sd = sd_obs),
-                            n_params_estimated = 2)
-fit_normal$print_results("Bondad de Ajuste - NORMAL")
-fit_normal$plot_fit(guardar = TRUE,
-                    ruta = here("Resultados", "bondad_normal.png"))
-resultados_bondad[["Normal"]] <- fit_normal
 
-# --- 3.4 Distribucion UNIFORME ---
-cat("\n--- Ajuste 4: UNIFORME ---\n")
-fit_uniforme <- GoodnessOfFit$new(obs_freq, categorias)
-fit_uniforme$fit_distribution("uniforme", list(), n_params_estimated = 0)
-fit_uniforme$print_results("Bondad de Ajuste - UNIFORME")
-fit_uniforme$plot_fit(guardar = TRUE,
-                      ruta = here("Resultados", "bondad_uniforme.png"))
-resultados_bondad[["Uniforme"]] <- fit_uniforme
+# =============================================================================
+# EJERCICIO 3: DISTRIBUCION POISSON
+# TI - Correos de phishing por minuto (200 minutos, lambda=1.2)
+# Ultima categoria: "3 o mas" -> acumular_ultimo = TRUE
+# H0: Los datos siguen Poisson(lambda=1.2)
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 3: DISTRIBUCION POISSON - Phishing Pois(1.2)\n")
+cat("================================================================\n")
+cat("  H0: Los datos siguen una distribucion Poisson(lambda=1.2)\n")
+cat("  H1: Los datos NO siguen una distribucion Poisson(lambda=1.2)\n")
 
-# --- 3.5 Distribucion EXPONENCIAL ---
-rate_obs <- 1 / media_obs
-cat(sprintf("\n--- Ajuste 5: EXPONENCIAL (rate = %.4f) ---\n", rate_obs))
-fit_exp <- GoodnessOfFit$new(obs_freq, categorias)
-fit_exp$fit_distribution("exponencial", list(rate = rate_obs),
-                         n_params_estimated = 1)
-fit_exp$print_results("Bondad de Ajuste - EXPONENCIAL")
-fit_exp$plot_fit(guardar = TRUE,
-                 ruta = here("Resultados", "bondad_exponencial.png"))
-resultados_bondad[["Exponencial"]] <- fit_exp
+obs3 <- ej3$frecuencia
+cat3 <- ej3$categoria  # 0, 1, 2, 3 (donde 3 = "3 o mas")
 
-# --- TABLA COMPARATIVA DE RESULTADOS (Formato Tabla I del documento) ---
-cat("\n================================================================\n")
+fit3 <- GoodnessOfFit$new(obs3, cat3)
+# Lambda dado en el problema = 1.2; ultima categoria acumula P(X>=3)
+fit3$fit_distribution("poisson",
+                      list(lambda = 1.2),
+                      n_params_estimated = 0,
+                      acumular_ultimo = TRUE)
+fit3$print_detail_table()
+fit3$print_results("Bondad de Ajuste - POISSON (Phishing)")
+fit3$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej3_poisson.png"))
+
+
+# =============================================================================
+# EJERCICIO 4: DISTRIBUCION NORMAL
+# Embotelladora - Contenido de 150 botellas agrupado en intervalos
+# Intervalos: x<495, 495<=x<500, 500<=x<505, x>=505
+# Puntos medios: 492.5, 497.5, 502.5, 507.5
+# Breaks exactos: -Inf, 495, 500, 505, Inf
+# Parametros se estiman de los datos (media y desviacion)
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 4: DISTRIBUCION NORMAL - Botellas (n=150, intervalos)\n")
+cat("================================================================\n")
+cat("  H0: El contenido sigue una distribucion Normal\n")
+cat("  H1: El contenido NO sigue una distribucion Normal\n")
+
+obs4 <- ej4$frecuencia
+cat4 <- ej4$punto_medio  # 492.5, 497.5, 502.5, 507.5
+breaks_normal <- c(-Inf, 495, 500, 505, Inf)
+
+fit4 <- GoodnessOfFit$new(obs4, cat4)
+# Parametros se auto-estiman; breaks explicitos por intervalos
+fit4$fit_distribution("normal", breaks = breaks_normal)
+fit4$print_detail_table()
+fit4$print_results("Bondad de Ajuste - NORMAL (Botellas)")
+fit4$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej4_normal.png"))
+
+
+# =============================================================================
+# EJERCICIO 5: DISTRIBUCION EXPONENCIAL
+# Ingenieria - Tiempo hasta falla de 100 componentes (lambda=0.1)
+# Intervalos: [0,5), [5,10), [10,20), [20,+Inf)
+# Puntos medios representativos: 2.5, 7.5, 15, 25
+# Breaks exactos: 0, 5, 10, 20, Inf
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 5: DISTRIBUCION EXPONENCIAL - Falla Exp(0.1)\n")
+cat("================================================================\n")
+cat("  H0: Los datos siguen una distribucion Exponencial(lambda=0.1)\n")
+cat("  H1: Los datos NO siguen una distribucion Exponencial(lambda=0.1)\n")
+
+obs5 <- ej5$frecuencia
+cat5 <- ej5$punto_medio  # 2.5, 7.5, 15, 25
+breaks_exp <- c(0, 5, 10, 20, Inf)
+
+fit5 <- GoodnessOfFit$new(obs5, cat5)
+# Lambda dado en el problema = 0.1; breaks explicitos
+fit5$fit_distribution("exponencial",
+                      list(rate = 0.1),
+                      n_params_estimated = 0,
+                      breaks = breaks_exp)
+fit5$print_detail_table()
+fit5$print_results("Bondad de Ajuste - EXPONENCIAL (Falla)")
+fit5$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej5_exponencial.png"))
+
+
+# =============================================================================
+# TABLA COMPARATIVA DE BONDAD DE AJUSTE (Formato Tabla I)
+# =============================================================================
+cat("\n\n================================================================\n")
 cat("  TABLA COMPARATIVA - RESUMEN DE BONDAD DE AJUSTE               \n")
-cat("  (Datos: dataset_prueba.csv)                                    \n")
 cat("================================================================\n\n")
+
+resultados_bondad <- list(
+  "Uniforme"     = fit1,
+  "Binomial"     = fit2,
+  "Poisson"      = fit3,
+  "Normal"       = fit4,
+  "Exponencial"  = fit5
+)
 
 tabla_resumen <- tabla_comparativa_bondad(resultados_bondad, alpha = 0.05)
 print(tabla_resumen, row.names = FALSE)
 
-# Guardar tabla comparativa en CSV
 write.csv(tabla_resumen,
           here("Resultados", "tabla_bondad_ajuste.csv"),
           row.names = FALSE)
 cat("\n  >> Tabla guardada en: Resultados/tabla_bondad_ajuste.csv\n")
 
+
 # =============================================================================
-# 4. ANALISIS DE INDEPENDENCIA
-#    Prueba para dimensiones 2x2 y superiores (rxc)
-#    Incluye Correccion de Yates automatica y medidas de asociacion
+# =============================================================================
+#
+#   SECCION II: PRUEBAS DE INDEPENDENCIA (Ejercicios 6-8)
+#   Evalua si dos variables cualitativas estan relacionadas
+#   Incluye tablas 2x2 (con Yates) y rxc
+#   Calcula medidas de asociacion (Phi, C Pearson, V de Cramer)
+#
+# =============================================================================
+# =============================================================================
+cat("\n\n################################################################\n")
+cat("  SECCION II: PRUEBAS DE INDEPENDENCIA                          \n")
+cat("################################################################\n")
+
+
+# =============================================================================
+# EJERCICIO 6: MERCADOTECNIA (2x2)
+# Preferencia de bebida energetica segun genero (n=200)
+# Tabla 2x2: Hombres/Mujeres vs Le gusta/No le gusta
 # =============================================================================
 cat("\n================================================================\n")
-cat("  SECCION 2: PRUEBAS DE INDEPENDENCIA                           \n")
+cat("  Ej. 6: INDEPENDENCIA 2x2 - Mercadotecnia (n=200)\n")
 cat("================================================================\n")
+cat("  H0: La preferencia es independiente del genero\n")
+cat("  H1: La preferencia depende del genero\n\n")
 
-# --- 4.1 Tabla 2x2 con Correccion de Yates ---
-cat("\n--- Prueba 1: Independencia 2x2 (verificacion de Yates) ---\n")
-cat("  H0: Las variables son independientes\n")
-cat("  H1: Las variables NO son independientes\n\n")
+tabla6 <- as.matrix(ej6)
+test6 <- IndependenceTest$new(tabla6)
+test6$run_test()
+test6$print_results()
 
-tabla_yates <- as.matrix(datos_yates)
-test_yates <- IndependenceTest$new(tabla_yates)
-test_yates$run_test()
-test_yates$print_results()
-
-# --- 4.2 Tabla rxc (dimension mayor) ---
-cat("\n\n--- Prueba 2: Independencia rxc (3x3) ---\n")
-cat("  H0: Las variables son independientes\n")
-cat("  H1: Las variables NO son independientes\n\n")
-
-tabla_indep <- as.matrix(datos_indep)
-test_indep <- IndependenceTest$new(tabla_indep)
-test_indep$run_test()
-test_indep$print_results()
 
 # =============================================================================
-# 5. EVALUACION DE HOMOGENEIDAD
-#    Prueba con muestras fijas provenientes de al menos 3 poblaciones
+# EJERCICIO 7: SOCIOLOGIA (4x3)
+# Nivel educativo vs Medio de informacion
+# Tabla 4x3: Primaria/Secundaria/Grado/Posgrado vs Redes/TV/Prensa
 # =============================================================================
 cat("\n\n================================================================\n")
-cat("  SECCION 3: PRUEBA DE HOMOGENEIDAD                             \n")
+cat("  Ej. 7: INDEPENDENCIA 4x3 - Sociologia\n")
 cat("================================================================\n")
+cat("  H0: El nivel educativo y el medio son independientes\n")
+cat("  H1: Existe relacion entre nivel educativo y medio\n\n")
 
-cat("\n  H0: Las poblaciones comparten la misma distribucion\n")
-cat("  H1: Al menos una poblacion difiere en su distribucion\n\n")
+tabla7 <- as.matrix(ej7)
+test7 <- IndependenceTest$new(tabla7)
+test7$run_test()
+test7$print_results()
 
-tabla_homog <- as.matrix(datos_homog)
-test_homog <- HomogeneityTest$new(tabla_homog, rownames(datos_homog))
-test_homog$run_test()
-test_homog$print_results()
 
 # =============================================================================
-# 6. PERSISTENCIA: GUARDAR TODOS LOS RESULTADOS EN ARCHIVOS
+# EJERCICIO 8: MEDICINA (2x2) - Grupo pequeno (n=30)
+# Farmaco vs Recuperacion - Se espera Correccion de Yates
+# Tabla 2x2: Tratamiento/Control vs Recuperado/No recuperado
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 8: INDEPENDENCIA 2x2 - Medicina (Yates, n=30)\n")
+cat("================================================================\n")
+cat("  H0: El farmaco y la recuperacion son independientes\n")
+cat("  H1: Existe relacion entre farmaco y recuperacion\n\n")
+
+tabla8 <- as.matrix(ej8)
+test8 <- IndependenceTest$new(tabla8)
+test8$run_test()
+test8$print_results()
+
+
+# =============================================================================
+# =============================================================================
+#
+#   SECCION III: PRUEBAS DE HOMOGENEIDAD (Ejercicios 9-11)
+#   Compara si poblaciones distintas comparten la misma distribucion
+#   Muestras fijas de al menos 3 poblaciones
+#
+# =============================================================================
+# =============================================================================
+cat("\n\n################################################################\n")
+cat("  SECCION III: PRUEBAS DE HOMOGENEIDAD                          \n")
+cat("################################################################\n")
+
+
+# =============================================================================
+# EJERCICIO 9: OPINION PUBLICA (3x3)
+# Ley de transporte en 3 ciudades
+# Tabla 3x3: Ciudad A/B/C vs A favor/En contra/Indiferente
+# =============================================================================
+cat("\n================================================================\n")
+cat("  Ej. 9: HOMOGENEIDAD 3x3 - Opinion publica\n")
+cat("================================================================\n")
+cat("  H0: La opinion es la misma en las tres ciudades\n")
+cat("  H1: Al menos una ciudad difiere en su opinion\n\n")
+
+tabla9 <- as.matrix(ej9)
+test9 <- HomogeneityTest$new(tabla9, rownames(ej9))
+test9$run_test()
+test9$print_results()
+
+
+# =============================================================================
+# EJERCICIO 10: CONSUMO DE STREAMING (3x4)
+# Generos cinematograficos en 3 grupos de edad
+# Tabla 3x4: Jovenes/Adultos/Mayores vs Accion/Comedia/Drama/Documentales
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 10: HOMOGENEIDAD 3x4 - Consumo de Streaming\n")
+cat("================================================================\n")
+cat("  H0: Las preferencias de genero son iguales entre grupos\n")
+cat("  H1: Al menos un grupo difiere en sus preferencias\n\n")
+
+tabla10 <- as.matrix(ej10)
+test10 <- HomogeneityTest$new(tabla10, rownames(ej10))
+test10$run_test()
+test10$print_results()
+
+
+# =============================================================================
+# EJERCICIO 11: METODOS DE ENSENANZA (3x3)
+# Rendimiento academico segun metodo de ensenanza
+# Tabla 3x3: Metodo A/B/C vs Sobresaliente/Suficiente/Insuficiente
+# =============================================================================
+cat("\n\n================================================================\n")
+cat("  Ej. 11: HOMOGENEIDAD 3x3 - Metodos de ensenanza\n")
+cat("================================================================\n")
+cat("  H0: El rendimiento es homogeneo entre metodos\n")
+cat("  H1: Al menos un metodo produce resultados diferentes\n\n")
+
+tabla11 <- as.matrix(ej11)
+test11 <- HomogeneityTest$new(tabla11, rownames(ej11))
+test11$run_test()
+test11$print_results()
+
+
+# =============================================================================
+# PERSISTENCIA: GUARDAR TODOS LOS RESULTADOS EN ARCHIVOS
 # =============================================================================
 cat("\n\n================================================================\n")
 cat("  GUARDANDO RESULTADOS EN Resultados/                            \n")
 cat("================================================================\n")
 
-# Guardar reporte completo en archivo de texto
+# Reporte completo en archivo de texto
 sink(here("Resultados", "reporte_completo.txt"))
 
 cat("================================================================\n")
 cat("  REPORTE COMPLETO DE PRUEBAS CHI-CUADRADA                      \n")
-cat("================================================================\n")
 cat(sprintf("  Fecha de ejecucion: %s\n", Sys.time()))
+cat("================================================================\n")
 
+# --- Bondad de ajuste ---
 cat("\n\n========== BONDAD DE AJUSTE: TABLA COMPARATIVA ==========\n\n")
 print(tabla_resumen, row.names = FALSE)
 
-cat("\n\nDetalles por distribucion:\n")
-for (nombre in names(resultados_bondad)) {
-  res <- resultados_bondad[[nombre]]
-  res$print_results(paste("Bondad de Ajuste -", nombre))
-  cat(sprintf("  Esperadas: %s\n", paste(round(res$expected, 2), collapse = ", ")))
-}
+cat("\n\nDetalle por ejercicio:\n")
+fit1$print_detail_table(); fit1$print_results("Ej.1 Uniforme - Dado")
+fit2$print_detail_table(); fit2$print_results("Ej.2 Binomial - Ratones")
+fit3$print_detail_table(); fit3$print_results("Ej.3 Poisson - Phishing")
+fit4$print_detail_table(); fit4$print_results("Ej.4 Normal - Botellas")
+fit5$print_detail_table(); fit5$print_results("Ej.5 Exponencial - Falla")
 
-cat("\n\n========== INDEPENDENCIA: Tabla 2x2 (Yates) ==========\n")
-test_yates$print_results()
+# --- Independencia ---
+cat("\n\n========== INDEPENDENCIA ==========\n")
+test6$print_results()
+test7$print_results()
+test8$print_results()
 
-cat("\n\n========== INDEPENDENCIA: Tabla rxc ==========\n")
-test_indep$print_results()
-if (!is.null(test_indep$association_measures)) {
-  cat("\n  Medidas de Asociacion (rxc):\n")
-  cat(sprintf("    C de Pearson: %.4f\n", test_indep$association_measures$C_pearson))
-  cat(sprintf("    V de Cramer:  %.4f\n", test_indep$association_measures$V_cramer))
-}
-
+# --- Homogeneidad ---
 cat("\n\n========== HOMOGENEIDAD ==========\n")
-test_homog$print_results()
+test9$print_results()
+test10$print_results()
+test11$print_results()
 
 sink()
 
 cat("\n  Archivos generados en Resultados/:\n")
-cat("  - bondad_poisson.png      (Grafico comparativo Poisson)\n")
-cat("  - bondad_binomial.png     (Grafico comparativo Binomial)\n")
-cat("  - bondad_normal.png       (Grafico comparativo Normal)\n")
-cat("  - bondad_uniforme.png     (Grafico comparativo Uniforme)\n")
-cat("  - bondad_exponencial.png  (Grafico comparativo Exponencial)\n")
-cat("  - tabla_bondad_ajuste.csv (Tabla comparativa de bondad)\n")
-cat("  - reporte_completo.txt    (Reporte detallado de todas las pruebas)\n")
+cat("  - ej1_uniforme.png       (Grafico Uniforme - Dado)\n")
+cat("  - ej2_binomial.png       (Grafico Binomial - Ratones)\n")
+cat("  - ej3_poisson.png        (Grafico Poisson - Phishing)\n")
+cat("  - ej4_normal.png         (Grafico Normal - Botellas)\n")
+cat("  - ej5_exponencial.png    (Grafico Exponencial - Falla)\n")
+cat("  - tabla_bondad_ajuste.csv (Tabla comparativa)\n")
+cat("  - reporte_completo.txt   (Reporte detallado)\n")
 
 cat("\n================================================================\n")
 cat("  EJECUCION COMPLETADA EXITOSAMENTE                              \n")
