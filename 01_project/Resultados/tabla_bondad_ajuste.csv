@@ -1,0 +1,6 @@
+"Distribucion","Chi2_obs","df","Chi2_crit","P_valor","Decision"
+"POISSON",1.8571,4,9.4877,0.762017,"No Rechazar H0"
+"BINOMIAL",45.8425,3,7.8147,0,"Rechazar H0"
+"NORMAL",5.3131,3,7.8147,0.150252,"No Rechazar H0"
+"UNIFORME",50.2,5,11.0705,0,"Rechazar H0"
+"EXPONENCIAL",37.7033,4,9.4877,0,"Rechazar H0"

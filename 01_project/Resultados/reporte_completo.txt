@@ -1,0 +1,128 @@
+================================================================
+  REPORTE COMPLETO DE PRUEBAS CHI-CUADRADA                      
+================================================================
+  Fecha de ejecucion: 2026-02-20 14:57:37.708451
+
+
+========== BONDAD DE AJUSTE: TABLA COMPARATIVA ==========
+
+ Distribucion Chi2_obs df Chi2_crit  P_valor       Decision
+      POISSON   1.8571  4    9.4877 0.762017 No Rechazar H0
+     BINOMIAL  45.8425  3    7.8147 0.000000    Rechazar H0
+       NORMAL   5.3131  3    7.8147 0.150252 No Rechazar H0
+     UNIFORME  50.2000  5   11.0705 0.000000    Rechazar H0
+  EXPONENCIAL  37.7033  4    9.4877 0.000000    Rechazar H0
+
+
+Detalles por distribucion:
+
+  --- Bondad de Ajuste - Poisson ---
+  Estadistico Chi2_obs : 1.8571
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.762017
+  Decision             : No Rechazar H0
+  Esperadas: 26.48, 54.03, 55.11, 37.47, 19.11, 7.8
+
+  --- Bondad de Ajuste - Binomial ---
+  Estadistico Chi2_obs : 45.8425
+  Grados de libertad   : 3
+  Chi2_crit (alpha=0.05): 7.8147
+  P-valor              : 0.000000
+  Decision             : Rechazar H0
+  Esperadas: 14.54, 50.11, 69.07, 47.61, 16.4, 2.26
+
+  --- Bondad de Ajuste - Normal ---
+  Estadistico Chi2_obs : 5.3131
+  Grados de libertad   : 3
+  Chi2_crit (alpha=0.05): 7.8147
+  P-valor              : 0.150252
+  Decision             : No Rechazar H0
+  Esperadas: 25.33, 43.54, 57.83, 45.41, 21.08, 6.8
+
+  --- Bondad de Ajuste - Uniforme ---
+  Estadistico Chi2_obs : 50.2000
+  Grados de libertad   : 5
+  Chi2_crit (alpha=0.05): 11.0705
+  P-valor              : 0.000000
+  Decision             : Rechazar H0
+  Esperadas: 33.33, 33.33, 33.33, 33.33, 33.33, 33.33
+
+  --- Bondad de Ajuste - Exponencial ---
+  Estadistico Chi2_obs : 37.7033
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.000000
+  Decision             : Rechazar H0
+  Esperadas: 43.47, 60.65, 37.15, 22.75, 13.94, 22.03
+
+
+========== INDEPENDENCIA: Tabla 2x2 (Yates) ==========
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 0.6184
+  Grados de libertad   : 1
+  Chi2_crit (alpha=0.05): 3.8415
+  P-valor              : 0.431658
+  [Correccion de Yates aplicada automaticamente]
+  Decision             : No Rechazar H0
+
+  Tabla Observada:
+        Positivo Negativo
+Grupo_A        3       13
+Grupo_B        6       10
+
+  Tabla Esperada:
+        Positivo Negativo
+Grupo_A      4.5     11.5
+Grupo_B      4.5     11.5
+
+
+========== INDEPENDENCIA: Tabla rxc ==========
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 36.9030
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.000000
+  Decision             : Rechazar H0
+
+  Tabla Observada:
+        Bajo Medio Alto
+Jovenes   30    42    8
+Adultos   22    48   30
+Mayores   10    25   40
+
+  Tabla Esperada:
+         Bajo Medio  Alto
+Jovenes 19.45 36.08 24.47
+Adultos 24.31 45.10 30.59
+Mayores 18.24 33.82 22.94
+
+  Medidas de Asociacion (rxc):
+    C de Pearson: 0.3556
+    V de Cramer:  0.2690
+
+
+========== HOMOGENEIDAD ==========
+
+  --- Prueba de Homogeneidad ---
+  Estadistico Chi2_obs : 9.9840
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.040698
+  Decision             : Rechazar H0
+
+  Poblaciones comparadas: Escuela_A, Escuela_B, Escuela_C
+
+  Tabla Observada:
+          Aprobado Reprobado Pendiente
+Escuela_A       45        30        25
+Escuela_B       35        40        25
+Escuela_C       50        20        30
+
+  Tabla Esperada:
+          Aprobado Reprobado Pendiente
+Escuela_A    43.33        30     26.67
+Escuela_B    43.33        30     26.67
+Escuela_C    43.33        30     26.67
