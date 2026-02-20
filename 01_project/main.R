@@ -20,10 +20,12 @@ library(here)     # Gestion de rutas relativas al proyecto
 library(R6)
 
 # Modularidad: Importacion de funciones desde Funciones/
-source(here("Funciones", "ChiSquareClasses.R"))
+# source(here("Funciones", "ChiSquareClasses.R"))        # <- RStudio / Positron
+source(here("01_project", "Funciones", "ChiSquareClasses.R"))
 
 # Crear directorio de Resultados si no existe
-dir.create(here("Resultados"), showWarnings = FALSE)
+# dir.create(here("Resultados"), showWarnings = FALSE)    # <- RStudio / Positron
+dir.create(here("01_project", "Resultados"), showWarnings = FALSE)
 
 cat("================================================================\n")
 cat("  PRACTICA #1: PRUEBAS CHI-CUADRADA (Chi^2)                    \n")
@@ -36,21 +38,32 @@ cat("================================================================\n")
 cat("\n>> Cargando datasets desde Datos/...\n")
 
 # --- Bondad de ajuste ---
-ej1 <- read.csv(here("Datos", "ej1_uniforme.csv"))
-ej2 <- read.csv(here("Datos", "ej2_binomial.csv"))
-ej3 <- read.csv(here("Datos", "ej3_poisson.csv"))
-ej4 <- read.csv(here("Datos", "ej4_normal.csv"))
-ej5 <- read.csv(here("Datos", "ej5_exponencial.csv"))
+# ej1 <- read.csv(here("Datos", "ej1_uniforme.csv"))       # <- RStudio / Positron
+ej1 <- read.csv(here("01_project", "Datos", "ej1_uniforme.csv"))
+# ej2 <- read.csv(here("Datos", "ej2_binomial.csv"))       # <- RStudio / Positron
+ej2 <- read.csv(here("01_project", "Datos", "ej2_binomial.csv"))
+# ej3 <- read.csv(here("Datos", "ej3_poisson.csv"))        # <- RStudio / Positron
+ej3 <- read.csv(here("01_project", "Datos", "ej3_poisson.csv"))
+# ej4 <- read.csv(here("Datos", "ej4_normal.csv"))         # <- RStudio / Positron
+ej4 <- read.csv(here("01_project", "Datos", "ej4_normal.csv"))
+# ej5 <- read.csv(here("Datos", "ej5_exponencial.csv"))    # <- RStudio / Positron
+ej5 <- read.csv(here("01_project", "Datos", "ej5_exponencial.csv"))
 
 # --- Independencia ---
-ej6 <- read.csv(here("Datos", "ej6_mercadotecnia.csv"), row.names = 1)
-ej7 <- read.csv(here("Datos", "ej7_sociologia.csv"), row.names = 1)
-ej8 <- read.csv(here("Datos", "ej8_medicina.csv"), row.names = 1)
+# ej6 <- read.csv(here("Datos", "ej6_mercadotecnia.csv"), row.names = 1)  # <- RStudio / Positron
+ej6 <- read.csv(here("01_project", "Datos", "ej6_mercadotecnia.csv"), row.names = 1)
+# ej7 <- read.csv(here("Datos", "ej7_sociologia.csv"), row.names = 1)     # <- RStudio / Positron
+ej7 <- read.csv(here("01_project", "Datos", "ej7_sociologia.csv"), row.names = 1)
+# ej8 <- read.csv(here("Datos", "ej8_medicina.csv"), row.names = 1)       # <- RStudio / Positron
+ej8 <- read.csv(here("01_project", "Datos", "ej8_medicina.csv"), row.names = 1)
 
 # --- Homogeneidad ---
-ej9  <- read.csv(here("Datos", "ej9_opinion.csv"), row.names = 1)
-ej10 <- read.csv(here("Datos", "ej10_streaming.csv"), row.names = 1)
-ej11 <- read.csv(here("Datos", "ej11_ensenanza.csv"), row.names = 1)
+# ej9  <- read.csv(here("Datos", "ej9_opinion.csv"), row.names = 1)       # <- RStudio / Positron
+ej9  <- read.csv(here("01_project", "Datos", "ej9_opinion.csv"), row.names = 1)
+# ej10 <- read.csv(here("Datos", "ej10_streaming.csv"), row.names = 1)    # <- RStudio / Positron
+ej10 <- read.csv(here("01_project", "Datos", "ej10_streaming.csv"), row.names = 1)
+# ej11 <- read.csv(here("Datos", "ej11_ensenanza.csv"), row.names = 1)    # <- RStudio / Positron
+ej11 <- read.csv(here("01_project", "Datos", "ej11_ensenanza.csv"), row.names = 1)
 
 cat("  [OK] 11 datasets cargados correctamente\n")
 
@@ -86,7 +99,8 @@ fit1 <- GoodnessOfFit$new(obs1, cat1)
 fit1$fit_distribution("uniforme")
 fit1$print_detail_table()
 fit1$print_results("Bondad de Ajuste - UNIFORME (Dado)")
-fit1$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej1_uniforme.png"))
+# fit1$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej1_uniforme.png"))  # <- RStudio / Positron
+fit1$plot_fit(guardar = TRUE, ruta = here("01_project", "Resultados", "ej1_uniforme.png"))
 
 
 # =============================================================================
@@ -111,7 +125,8 @@ fit2$fit_distribution("binomial",
                       n_params_estimated = 0)
 fit2$print_detail_table()
 fit2$print_results("Bondad de Ajuste - BINOMIAL (Ratones)")
-fit2$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej2_binomial.png"))
+# fit2$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej2_binomial.png"))  # <- RStudio / Positron
+fit2$plot_fit(guardar = TRUE, ruta = here("01_project", "Resultados", "ej2_binomial.png"))
 
 
 # =============================================================================
@@ -137,7 +152,8 @@ fit3$fit_distribution("poisson",
                       acumular_ultimo = TRUE)
 fit3$print_detail_table()
 fit3$print_results("Bondad de Ajuste - POISSON (Phishing)")
-fit3$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej3_poisson.png"))
+# fit3$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej3_poisson.png"))  # <- RStudio / Positron
+fit3$plot_fit(guardar = TRUE, ruta = here("01_project", "Resultados", "ej3_poisson.png"))
 
 
 # =============================================================================
@@ -163,7 +179,8 @@ fit4 <- GoodnessOfFit$new(obs4, cat4)
 fit4$fit_distribution("normal", breaks = breaks_normal)
 fit4$print_detail_table()
 fit4$print_results("Bondad de Ajuste - NORMAL (Botellas)")
-fit4$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej4_normal.png"))
+# fit4$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej4_normal.png"))  # <- RStudio / Positron
+fit4$plot_fit(guardar = TRUE, ruta = here("01_project", "Resultados", "ej4_normal.png"))
 
 
 # =============================================================================
@@ -191,7 +208,8 @@ fit5$fit_distribution("exponencial",
                       breaks = breaks_exp)
 fit5$print_detail_table()
 fit5$print_results("Bondad de Ajuste - EXPONENCIAL (Falla)")
-fit5$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej5_exponencial.png"))
+# fit5$plot_fit(guardar = TRUE, ruta = here("Resultados", "ej5_exponencial.png"))  # <- RStudio / Positron
+fit5$plot_fit(guardar = TRUE, ruta = here("01_project", "Resultados", "ej5_exponencial.png"))
 
 
 # =============================================================================
@@ -212,8 +230,9 @@ resultados_bondad <- list(
 tabla_resumen <- tabla_comparativa_bondad(resultados_bondad, alpha = 0.05)
 print(tabla_resumen, row.names = FALSE)
 
+# write.csv(tabla_resumen, here("Resultados", "tabla_bondad_ajuste.csv"), row.names = FALSE)  # <- RStudio / Positron
 write.csv(tabla_resumen,
-          here("Resultados", "tabla_bondad_ajuste.csv"),
+          here("01_project", "Resultados", "tabla_bondad_ajuste.csv"),
           row.names = FALSE)
 cat("\n  >> Tabla guardada en: Resultados/tabla_bondad_ajuste.csv\n")
 
@@ -357,7 +376,8 @@ cat("  GUARDANDO RESULTADOS EN Resultados/                            \n")
 cat("================================================================\n")
 
 # Reporte completo en archivo de texto
-sink(here("Resultados", "reporte_completo.txt"))
+# sink(here("Resultados", "reporte_completo.txt"))  # <- RStudio / Positron
+sink(here("01_project", "Resultados", "reporte_completo.txt"))
 
 cat("================================================================\n")
 cat("  REPORTE COMPLETO DE PRUEBAS CHI-CUADRADA                      \n")
@@ -401,3 +421,4 @@ cat("  - reporte_completo.txt   (Reporte detallado)\n")
 cat("\n================================================================\n")
 cat("  EJECUCION COMPLETADA EXITOSAMENTE                              \n")
 cat("================================================================\n")
+

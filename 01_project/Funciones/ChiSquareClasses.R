@@ -14,6 +14,7 @@
 #   7. HomogeneityTest (R6)     - Prueba de Homogeneidad
 #   8. tabla_comparativa_bondad() - Tabla resumen comparativa (Tabla I)
 # ==============================================================================
+library(R6)
 
 
 # ==============================================================================
