@@ -1,0 +1,150 @@
+[1] "================================================================\n"
+[1] "  REPORTE DE PRUEBAS CHI-CUADRADA - DATOS DE EXCEL              \n"
+[1] "  Fecha de ejecucion: 2026-03-03 13:05:57.913534\n"
+[1] "================================================================\n"
+[1] "\n\n################################################################\n"
+[1] "  RESUMEN - PRUEBAS DE BONDAD DE AJUSTE                         \n"
+[1] "################################################################\n"
+[1] "\n--- Hoja 1: Hoja1 ---\n"
+
+  --- Bondad - Hoja 1 ---
+  Estadistico Chi2_obs : 4.0000
+  Grados de libertad   : 5
+  Chi2_crit (alpha=0.05): 11.0705
+  P-valor              : 0.549416
+  Decision             : No Rechazar H0
+[1] "\n--- Hoja 2: Hoja2 ---\n"
+
+  --- Bondad - Hoja 2 ---
+  Estadistico Chi2_obs : 10.0000
+  Grados de libertad   : 3
+  Chi2_crit (alpha=0.05): 7.8147
+  P-valor              : 0.018566
+  Decision             : Rechazar H0
+[1] "\n--- Hoja 3: Hoja3 ---\n"
+
+  --- Bondad - Hoja 3 ---
+  Estadistico Chi2_obs : 16.4800
+  Grados de libertad   : 2
+  Chi2_crit (alpha=0.05): 5.9915
+  P-valor              : 0.000264
+  Decision             : Rechazar H0
+[1] "\n--- Hoja 4: Hoja4 ---\n"
+
+  --- Bondad - Hoja 4 ---
+  Estadistico Chi2_obs : 4.0000
+  Grados de libertad   : 1
+  Chi2_crit (alpha=0.05): 3.8415
+  P-valor              : 0.045500
+  Decision             : Rechazar H0
+[1] "\n--- Hoja 5: Hoja5 ---\n"
+
+  --- Bondad - Hoja 5 ---
+  Estadistico Chi2_obs : 2.9000
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.574697
+  Decision             : No Rechazar H0
+[1] "\n--- Hoja 6: Hoja6 ---\n"
+
+  --- Bondad - Hoja 6 ---
+  Estadistico Chi2_obs : 32.4000
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.000002
+  Decision             : Rechazar H0
+[1] "\n--- Hoja 7: Hoja7 ---\n"
+
+  --- Bondad - Hoja 7 ---
+  Estadistico Chi2_obs : 12.5000
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.013996
+  Decision             : Rechazar H0
+[1] "\n--- Hoja 8: Hoja8 ---\n"
+
+  --- Bondad - Hoja 8 ---
+  Estadistico Chi2_obs : 26.0000
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.000032
+  Decision             : Rechazar H0
+[1] "\n--- Hoja 9: Hoja9 ---\n"
+
+  --- Bondad - Hoja 9 ---
+  Estadistico Chi2_obs : 2.0000
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.735759
+  Decision             : No Rechazar H0
+[1] "\n--- Hoja 10: Hoja10 ---\n"
+
+  --- Bondad - Hoja 10 ---
+  Estadistico Chi2_obs : 12.3000
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.015254
+  Decision             : Rechazar H0
+[1] "\n\n################################################################\n"
+[1] "  RESUMEN - PRUEBAS DE INDEPENDENCIA                            \n"
+[1] "\n--- Hoja 1: Hoja1 ---\n"
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 2.5822
+  Grados de libertad   : 3
+  Chi2_crit (alpha=0.05): 7.8147
+  P-valor              : 0.460615
+  Decision             : No Rechazar H0
+     ...1 ...2
+[1,]   12   18
+[2,]   22   28
+[3,]   16   14
+[4,]   10   20
+[1] "\n--- Hoja 2: Hoja2 ---\n"
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 3.7500
+  Grados de libertad   : 1
+  Chi2_crit (alpha=0.05): 3.8415
+  P-valor              : 0.052808
+  Decision             : No Rechazar H0
+     ...1 ...2
+[1,]   25   35
+[2,]   15   45
+[1] "\n--- Hoja 3: Hoja3 ---\n"
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 14.2652
+  Grados de libertad   : 9
+  Chi2_crit (alpha=0.05): 16.9190
+  P-valor              : 0.113200
+  Decision             : No Rechazar H0
+     ...1 ...2 ...3 ...4
+[1,]   20   15   25   10
+[2,]   18   22   20   20
+[3,]   16   14   30   20
+[4,]   12   19   15   23
+[1] "\n--- Hoja 4: Hoja4 ---\n"
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 3.2323
+  Grados de libertad   : 1
+  Chi2_crit (alpha=0.05): 3.8415
+  P-valor              : 0.072198
+  [Correccion de Yates aplicada automáticamente]
+  Decision             : No Rechazar H0
+     ...1 ...2
+[1,]    7    3
+[2,]    2    8
+[1] "\n--- Hoja 5: Hoja5 ---\n"
+
+  --- Prueba de Independencia ---
+  Estadistico Chi2_obs : 64.5750
+  Grados de libertad   : 4
+  Chi2_crit (alpha=0.05): 9.4877
+  P-valor              : 0.000000
+  Decision             : Rechazar H0
+     ...1 ...2 ...3
+[1,]   10   40   50
+[2,]   40   40   20
+[3,]   50   20   10
