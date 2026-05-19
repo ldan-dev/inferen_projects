@@ -1,0 +1,2 @@
+pregnant  glucose pressure  triceps  insulin     mass pedigree      age 
+1.431760 1.241954 1.231090 1.381163 1.212316 1.550816 1.012555 1.554808 
