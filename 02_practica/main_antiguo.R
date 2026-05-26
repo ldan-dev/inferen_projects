@@ -51,23 +51,23 @@ source("functions/training.R")
 source("functions/utils.R")
 source("functions/eda_rl_rp.R")
 
-cat("╔════════════════════════════════════════════════════════════════╗\n")
-cat("║  PRÁCTICA #2: MODELOS LINEALES GENERALIZADOS (GLM)            ║\n")
-cat("║  Metodología EDA Exhaustiva + Inferencia Estadística         ║\n")
-cat("╚════════════════════════════════════════════════════════════════╝\n\n")
+cat("+----------------------------------------------------------------+\n")
+cat("|  PRÁCTICA #2: MODELOS LINEALES GENERALIZADOS (GLM)            |\n")
+cat("|  Metodología EDA Exhaustiva + Inferencia Estadística         |\n")
+cat("+----------------------------------------------------------------+\n\n")
 
 # ==============================================================================
 # SECCIÓN 1: REGRESIÓN LINEAL (Dataset: trees)
 # ==============================================================================
 
-cat("\n╔═══════════════════════════════════════════════════════════════╗\n")
-cat("║ MODELO 1: REGRESIÓN LINEAL - Dataset: trees                ║\n")
-cat("║ Respuesta: Volume (Continua) | Familia: Gaussiana          ║\n")
-cat("║ Enlace: Identidad | Predictoras: Girth, Height             ║\n")
-cat("╚═══════════════════════════════════════════════════════════════╝\n\n")
+cat("\n+---------------------------------------------------------------+\n")
+cat("| MODELO 1: REGRESIÓN LINEAL - Dataset: trees                |\n")
+cat("| Respuesta: Volume (Continua) | Familia: Gaussiana          |\n")
+cat("| Enlace: Identidad | Predictoras: Girth, Height             |\n")
+cat("+---------------------------------------------------------------+\n\n")
 
 # III-A1.1: DEFINICIÓN E INSPECCIÓN INICIAL
-cat("► Paso 1: Definición e Inspección Inicial\n")
+cat("> Paso 1: Definición e Inspección Inicial\n")
 df_lineal <- trees %>% 
   distinct() %>%  # Eliminar duplicados
   na.omit()       # Eliminar NAs
@@ -76,7 +76,7 @@ cat("  Dataset: n =", nrow(df_lineal), "| Variables:", ncol(df_lineal), "\n")
 cat("  Variables:", paste(names(df_lineal), collapse = ", "), "\n\n")
 
 # III-A1.2: ANÁLISIS UNIVARIANTE
-cat("► Paso 2: Análisis Univariante\n")
+cat("> Paso 2: Análisis Univariante\n")
 stats_lineal <- df_lineal %>%
   summarise(across(everything(), 
     list(Media = mean, Mediana = median, DE = sd, 
@@ -89,7 +89,7 @@ cat("  Media(Volume):", round(mean(df_lineal$Volume), 3),
 cat("  Rango [", min(df_lineal$Volume), ",", max(df_lineal$Volume), "]\n\n")
 
 # III-A1.3: DETECCIÓN DE OUTLIERS (REGLA IQR)
-cat("► Paso 3: Detección de Outliers (Regla IQR)\n")
+cat("> Paso 3: Detección de Outliers (Regla IQR)\n")
 detectar_outliers_iqr <- function(x) {
   Q1 <- quantile(x, 0.25); Q3 <- quantile(x, 0.75)
   IQR <- Q3 - Q1
@@ -111,17 +111,17 @@ p_lineal_1 <- ggplot(df_lineal, aes(x = Volume)) +
            aes(x = x), inherit.aes = FALSE, color = "red", linewidth = 1.2) +
   labs(title = "Regresión Lineal: Distribución de Volume (Univariante)",
        subtitle = "Líneas rojas = Outliers detectados por IQR",
-       x = "Volume (pies³)", y = "Densidad") +
+       x = "Volume (pies)", y = "Densidad") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
 # GRÁFICO 2: Boxplot con outliers
 p_lineal_2 <- ggplot(df_lineal, aes(y = Volume)) +
   geom_boxplot(fill = "lightblue", outlier.color = "red", outlier.size = 3) +
-  labs(title = "Detección de Outliers: Boxplot Volume", y = "Volume (pies³)") +
+  labs(title = "Detección de Outliers: Boxplot Volume", y = "Volume (pies)") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
 # III-A1.4: ANÁLISIS MULTIVARIANTE
-cat("► Paso 4: Análisis Multivariante (Correlación y VIF)\n")
+cat("> Paso 4: Análisis Multivariante (Correlación y VIF)\n")
 cor_matrix_lineal <- cor(df_lineal, method = "pearson")
 cat("  Correlación Volume-Girth:", round(cor_matrix_lineal["Volume", "Girth"], 3),
     "| Volume-Height:", round(cor_matrix_lineal["Volume", "Height"], 3), "\n")
@@ -145,15 +145,15 @@ p_lineal_3 <- ggplot(df_lineal, aes(x = Girth, y = Volume)) +
   geom_smooth(method = "loess", se = TRUE, color = "darkred", fill = "pink", linewidth = 1) +
   geom_smooth(method = "lm", se = FALSE, color = "blue", linetype = "dashed", linewidth = 0.8) +
   labs(title = "Relación Bivariada: Girth vs Volume (con LOESS)",
-       x = "Circunferencia (pulgadas)", y = "Volumen (pies³)") +
+       x = "Circunferencia (pulgadas)", y = "Volumen (pies)") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
 # Entrenar modelo lineal
-cat("► Paso 5: Ajuste del Modelo Lineal\n")
+cat("> Paso 5: Ajuste del Modelo Lineal\n")
 modelo_lineal <- lm(Volume ~ Girth + Height, data = df_lineal)
 r2_lineal <- summary(modelo_lineal)$r.squared
 r2_adj_lineal <- summary(modelo_lineal)$adj.r.squared
-cat("  R² =", round(r2_lineal, 4), "| R² Ajustado =", round(r2_adj_lineal, 4), "\n\n")
+cat("  R =", round(r2_lineal, 4), "| R Ajustado =", round(r2_adj_lineal, 4), "\n\n")
 
 # Exportar métricas
 metricas_lineal <- data.frame(
@@ -173,16 +173,16 @@ cat(" Sección 1 completada. Gráficos: plots/01-04_lineal_*\n\n")
 # SECCIÓN 2: REGRESIÓN LOGÍSTICA BINARIA (Dataset: PimaIndiansDiabetes)
 # ==============================================================================
 
-cat("╔═══════════════════════════════════════════════════════════════╗\n")
-cat("║ MODELO 2: REGRESIÓN LOGÍSTICA BINARIA - PimaIndiansDiabetes ║\n")
-cat("║ Respuesta: diabetes (0/1) | Familia: Binomial               ║\n")
-cat("║ Enlace: Logit | Predictoras: glucose, pressure, triceps...  ║\n")
-cat("╚═══════════════════════════════════════════════════════════════╝\n\n")
+cat("+---------------------------------------------------------------+\n")
+cat("| MODELO 2: REGRESIÓN LOGÍSTICA BINARIA - PimaIndiansDiabetes |\n")
+cat("| Respuesta: diabetes (0/1) | Familia: Binomial               |\n")
+cat("| Enlace: Logit | Predictoras: glucose, pressure, triceps...  |\n")
+cat("+---------------------------------------------------------------+\n\n")
 
-cat("\n═══════════════════════════════════════════════════════════════════\n")
+cat("\n-------------------------------------------------------------------\n")
 cat("SECCIÓN 2: REGRESIÓN LOGÍSTICA BINARIA - Dataset: PimaIndiansDiabetes\n")
 cat("Variable Respuesta: diabetes (Yes/No) [0/1]\n")
-cat("═══════════════════════════════════════════════════════════════════\n\n")
+cat("-------------------------------------------------------------------\n\n")
 
 data(PimaIndiansDiabetes)
 df_logistica_bin <- PimaIndiansDiabetes %>%
@@ -284,10 +284,10 @@ cat("\n Regresión Logística Binaria completada\n")
 # SECCIÓN 3: REGRESIÓN LOGÍSTICA MULTICLASE (Dataset: penguins)
 # ==============================================================================
 
-cat("\n═══════════════════════════════════════════════════════════════════\n")
+cat("\n-------------------------------------------------------------------\n")
 cat("SECCIÓN 3: REGRESIÓN LOGÍSTICA MULTICLASE - Dataset: penguins\n")
 cat("Variable Respuesta: species (3 categorías: Adelie, Chinstrap, Gentoo)\n")
-cat("═══════════════════════════════════════════════════════════════════\n\n")
+cat("-------------------------------------------------------------------\n\n")
 
 df_logistica_multi <- penguins %>%
   select(species, flipper_length_mm, bill_length_mm, bill_depth_mm, body_mass_g) %>%
@@ -385,10 +385,10 @@ cat("\n Regresión Logística Multiclase completada\n")
 # SECCIÓN 4: REGRESIÓN DE POISSON (Dataset: quine)
 # ==============================================================================
 
-cat("\n═══════════════════════════════════════════════════════════════════\n")
+cat("\n-------------------------------------------------------------------\n")
 cat("SECCIÓN 4: REGRESIÓN DE POISSON - Dataset: quine\n")
 cat("Variable Respuesta: Days (Conteo) | Predictoras: Eth, Sex, Age, Lrn\n")
-cat("═══════════════════════════════════════════════════════════════════\n\n")
+cat("-------------------------------------------------------------------\n\n")
 
 # El análisis exploratorio ya está en eda_rl_rp.R
 
@@ -396,9 +396,9 @@ cat("═════════════════════════
 # RESUMEN FINAL Y EXPORTACIÓN
 # ==============================================================================
 
-cat("\n═══════════════════════════════════════════════════════════════════\n")
+cat("\n-------------------------------------------------------------------\n")
 cat("ANÁLISIS COMPLETADO\n")
-cat("═══════════════════════════════════════════════════════════════════\n\n")
+cat("-------------------------------------------------------------------\n\n")
 
 cat(" Análisis Exploratorio: COMPLETADO\n")
 cat(" Regresión Lineal: COMPLETADO\n")

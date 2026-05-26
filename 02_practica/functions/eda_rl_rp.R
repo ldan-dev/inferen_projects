@@ -5,10 +5,8 @@ library(corrplot)
 library(MASS)
 library(tidyr)
 
-# ==============================================================================
 # CASO 1: REGRESIÓN LINEAL (Dataset: trees)
 # Variable Respuesta: Volume | Predictoras: Girth, Height
-# ==============================================================================
 
 # --- PASO 1: Ingesta, Limpieza y Descriptivos ---
 data(trees)
@@ -18,7 +16,6 @@ cat("\n--- Estructura y Resumen Estadístico (Lineal) ---\n")
 str(df_lineal)
 summary(df_lineal)
 
-# Lógica estricta de NAs
 porcentaje_nas_lin <- colMeans(is.na(df_lineal))
 col_drop_lin <- names(porcentaje_nas_lin[porcentaje_nas_lin > 0.60])
 
@@ -43,8 +40,11 @@ p1 <- ggplot(df_lineal, aes(x = Volume)) +
 df_lineal_long <- pivot_longer(df_lineal, cols = everything(), names_to = "Variable", values_to = "Valor")
 p2 <- ggplot(df_lineal_long, aes(x = Variable, y = Valor, fill = Variable)) +
   geom_boxplot(outlier.color = "red", outlier.shape = 16, outlier.size = 3) +
+  facet_wrap(~ Variable, scales = "free") +
   theme_minimal() +
   labs(title = "Detección de Outliers (IQR) - trees", y = "Valor")
+
+p2
 
 # --- PASO 4: Análisis Multivariante ---
 cor_matrix_lineal <- cor(df_lineal, method = "pearson")
@@ -62,7 +62,7 @@ vif_valores <- vif(modelo_dummy_lin)
 # --- PASO 5: Exportación Automatizada de Resultados ---
 # Asegúrate de tener creadas las carpetas "plots" y "resultados" en tu R Project
 ggsave("plots/trees_01_volume_density.png", plot = p1, width = 7, height = 5, dpi = 300)
-ggsave("plots/trees_02_outliers_boxplots.png", plot = p2, width = 7, height = 5, dpi = 300)
+ggsave("plots/trees_02_outliers_boxplots_.png", plot = p2, width = 7, height = 5, dpi = 300)
 ggsave("plots/trees_04_linearity_loess.png", plot = p3, width = 7, height = 5, dpi = 300)
 
 png(filename = "plots/trees_03_correlation_matrix.png", width = 1800, height = 1800, res = 300)

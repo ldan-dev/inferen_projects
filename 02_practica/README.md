@@ -80,7 +80,7 @@ Modelos implementados: 8/4 (Alternativos incluidos)
 └─ Regresión Poisson (quine + Insurance) 
 
 Gráficos generados: 17 PNG 
-Tablas CSV: 9 CSV 
+Tablas CSV: 13 CSV 
 Funciones implementadas: 29/29 
 Archivos de documentación: 4
 ```

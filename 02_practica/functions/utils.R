@@ -95,10 +95,10 @@ diagnosticar_multicolinealidad <- function(modelo) {
     Variable = names(vif_valores),
     VIF = as.numeric(vif_valores),
     Diagnostico = ifelse(as.numeric(vif_valores) > 10, 
-                        "️ ALTO (VIF > 10)",
+                        " ALTO (VIF > 10)",
                         ifelse(as.numeric(vif_valores) > 5,
-                               "️ MODERADO (5 < VIF ≤ 10)",
-                               " ACEPTABLE (VIF ≤ 5)"))
+                               " MODERADO (5 < VIF  10)",
+                               " ACEPTABLE (VIF  5)"))
   )
   
   rownames(diagnostico) <- NULL
@@ -140,17 +140,17 @@ diagnosticar_sobredispersion <- function(modelo) {
     GL_Residuales = df_residuales,
     Estadistico_Dispersion = dispersion_stat,
     Conclusion = ifelse(razon_dispersion > 1.5,
-                       "️ SOBREDISPERSIÓN: Var > Media\nConsiderar modelo Quasi-Poisson o Binomial Negativa",
+                       " SOBREDISPERSIÓN: Var > Media\nConsiderar modelo Quasi-Poisson o Binomial Negativa",
                        " SUBDISPERSIÓN o DISTRIBUCIÓN APROPIADA")
   )
   
   return(resultado)
 }
 
-# --- R² AJUSTADO (LINEAL) ---
+# --- R AJUSTADO (LINEAL) ---
 calcular_r2_ajustado <- function(modelo) {
   #
-#   Calcula R² y R² Ajustado para modelos lineales
+#   Calcula R y R Ajustado para modelos lineales
 #   
 #   Args:
 #     modelo: Objeto lm

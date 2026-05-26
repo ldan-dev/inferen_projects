@@ -4,9 +4,9 @@
 # Valida que todos los componentes estén en lugar y funcionen correctamente
 # ==============================================================================
 
-cat("\n╔════════════════════════════════════════════════════════════════╗\n")
-cat("║  VERIFICACIÓN DE INTEGRIDAD - Práctica #2                     ║\n")
-cat("╚════════════════════════════════════════════════════════════════╝\n\n")
+cat("\n+----------------------------------------------------------------+\n")
+cat("|  VERIFICACIÓN DE INTEGRIDAD - Práctica #2                     |\n")
+cat("+----------------------------------------------------------------+\n\n")
 
 # --- 1. VERIFICAR DIRECTORIOS ---
 cat(" VERIFICANDO DIRECTORIOS...\n")
@@ -62,7 +62,7 @@ for (lib in librerias_requeridas) {
 }
 
 if (length(librerias_faltantes) > 0) {
-  cat("\n️  Librerías faltantes:", paste(librerias_faltantes, collapse = ", "), "\n")
+  cat("\n  Librerías faltantes:", paste(librerias_faltantes, collapse = ", "), "\n")
   cat("   Instalar con: install.packages(c(", 
       paste(sprintf('"%s"', librerias_faltantes), collapse = ", "),
       "))\n")
@@ -102,9 +102,9 @@ cat("\n  Funciones encontradas:", funciones_encontradas, "/",
     length(funciones_requeridas), "\n")
 
 # --- 5. RESUMEN FINAL ---
-cat("\n╔════════════════════════════════════════════════════════════════╗\n")
-cat("║  RESUMEN DE VERIFICACIÓN                                       ║\n")
-cat("╚════════════════════════════════════════════════════════════════╝\n\n")
+cat("\n+----------------------------------------------------------------+\n")
+cat("|  RESUMEN DE VERIFICACIÓN                                       |\n")
+cat("+----------------------------------------------------------------+\n\n")
 
 if (funciones_encontradas == length(funciones_requeridas) && 
     length(librerias_faltantes) == 0) {
@@ -112,7 +112,7 @@ if (funciones_encontradas == length(funciones_requeridas) &&
   cat("Próximo paso:\n")
   cat("  Ejecutar: source('main.R')\n\n")
 } else {
-  cat("️  FALTAN ELEMENTOS - REVISAR ARRIBA\n\n")
+  cat("  FALTAN ELEMENTOS - REVISAR ARRIBA\n\n")
 }
 
-cat("═══════════════════════════════════════════════════════════════\n\n")
+cat("---------------------------------------------------------------\n\n")

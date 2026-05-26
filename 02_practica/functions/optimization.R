@@ -9,7 +9,7 @@
 # --- FUNCIÓN DE ENLACE: IDENTIDAD ---
 enlace_identidad <- function(X, B) {
   #
-#   Función de enlace identidad: g(µ) = µ
+#   Función de enlace identidad: g() = 
 #   Usado en regresión lineal
 #   
 #   Args:
@@ -17,7 +17,7 @@ enlace_identidad <- function(X, B) {
 #     B: Vector de parámetros
 #   
 #   Returns:
-#     Vector predicho (η = X*B)
+#     Vector predicho ( = X*B)
   #
   eta <- X %*% B
   return(as.numeric(eta))
@@ -26,8 +26,8 @@ enlace_identidad <- function(X, B) {
 # --- FUNCIÓN DE ENLACE: LOGIT ---
 enlace_logit <- function(X, B) {
   #
-#   Función de enlace logit: g(µ) = log(µ / (1-µ))
-#   Mapeo inverso: µ = 1 / (1 + exp(-η))
+#   Función de enlace logit: g() = log( / (1-))
+#   Mapeo inverso:  = 1 / (1 + exp(-))
 #   Usado en regresión logística
 #   
 #   Args:
@@ -45,8 +45,8 @@ enlace_logit <- function(X, B) {
 # --- FUNCIÓN DE ENLACE: LOG ---
 enlace_log <- function(X, B) {
   #
-#   Función de enlace log: g(µ) = log(µ)
-#   Mapeo inverso: µ = exp(η)
+#   Función de enlace log: g() = log()
+#   Mapeo inverso:  = exp()
 #   Usado en regresión de Poisson
 #   
 #   Args:
@@ -70,12 +70,12 @@ gradiente <- function(X, Y, P) {
 #   Calcula el gradiente del error para descenso de gradiente
 #   
 #   Args:
-#     X: Matriz de diseño (n × p)
-#     Y: Vector de respuestas observadas (n × 1)
-#     P: Vector de predicciones (n × 1)
+#     X: Matriz de diseño (n  p)
+#     Y: Vector de respuestas observadas (n  1)
+#     P: Vector de predicciones (n  1)
 #   
 #   Returns:
-#     Vector gradiente (p × 1)
+#     Vector gradiente (p  1)
   #
   m <- nrow(X)
   gr <- (-(1 / m)) * (t(X) %*% (Y - P))
@@ -156,7 +156,7 @@ descenso_gradiente <- function(X, Y, b, alpha, tolerancia, max_iter, funcion_enl
     }
   }
   
-  cat("️ Aviso: Límite de iteraciones alcanzado (", max_iter, ")\n", sep = "")
+  cat(" Aviso: Límite de iteraciones alcanzado (", max_iter, ")\n", sep = "")
   cat("  El algoritmo NO convergió completamente\n")
   return(B)
 }

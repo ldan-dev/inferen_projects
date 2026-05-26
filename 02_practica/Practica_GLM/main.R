@@ -16,28 +16,28 @@ source("functions/training.R")
 source("functions/utils.R")
 source("functions/eda_rl_rp.R")
 
-cat("╔════════════════════════════════════════════════════════════════╗\n")
-cat("║  PRÁCTICA #2: MODELOS LINEALES GENERALIZADOS (GLM)            ║\n")
-cat("║  Metodología EDA Exhaustiva (III-A1 del PDF)                  ║\n")
-cat("╚════════════════════════════════════════════════════════════════╝\n\n")
+cat("+----------------------------------------------------------------+\n")
+cat("|  PRÁCTICA #2: MODELOS LINEALES GENERALIZADOS (GLM)            |\n")
+cat("|  Metodología EDA Exhaustiva (III-A1 del PDF)                  |\n")
+cat("+----------------------------------------------------------------+\n\n")
 
 # ==============================================================================
 # FUNCIÓN AUXILIAR: EDA Exhaustivo
 # ==============================================================================
 
 eda_exhaustivo <- function(datos, nombre_dataset, var_respuesta) {
-  cat("\n╔═══════════════════════════════════════════════════════════════╗\n")
-  cat("║", substring(paste0("  ", nombre_dataset, "                                "), 1, 60), "║\n")
-  cat("╚═══════════════════════════════════════════════════════════════╝\n\n")
+  cat("\n+---------------------------------------------------------------+\n")
+  cat("|", substring(paste0("  ", nombre_dataset, "                                "), 1, 60), "|\n")
+  cat("+---------------------------------------------------------------+\n\n")
   
   # 1. DEFINICIÓN E INSPECCIÓN INICIAL
-  cat("► PASO 1: Definición e Inspección Inicial\n")
+  cat("> PASO 1: Definición e Inspección Inicial\n")
   datos_limpio <- datos %>% distinct() %>% na.omit()
   cat("  n =", nrow(datos_limpio), "| Variables:", ncol(datos_limpio), "\n")
   cat("  Duplicados removidos:", nrow(datos) - nrow(datos_limpio), "\n\n")
   
   # 2. ANÁLISIS UNIVARIANTE
-  cat("► PASO 2: Análisis Univariante\n")
+  cat("> PASO 2: Análisis Univariante\n")
   vars_num <- datos_limpio %>% select(where(is.numeric)) %>% colnames()
   for (var in vars_num[1:min(3, length(vars_num))]) {
     x <- datos_limpio[[var]]
@@ -47,7 +47,7 @@ eda_exhaustivo <- function(datos, nombre_dataset, var_respuesta) {
   cat("\n")
   
   # 3. DETECCIÓN DE OUTLIERS (IQR)
-  cat("► PASO 3: Detección de Outliers (Regla IQR)\n")
+  cat("> PASO 3: Detección de Outliers (Regla IQR)\n")
   outlier_count <- 0
   for (var in vars_num) {
     x <- datos_limpio[[var]]
@@ -58,7 +58,7 @@ eda_exhaustivo <- function(datos, nombre_dataset, var_respuesta) {
   cat("  Total outliers detectados:", outlier_count, "\n\n")
   
   # 4. ANÁLISIS MULTIVARIANTE
-  cat("► PASO 4: Análisis Multivariante (Correlación + VIF)\n")
+  cat("> PASO 4: Análisis Multivariante (Correlación + VIF)\n")
   cor_mat <- cor(datos_limpio %>% select(where(is.numeric)))
   cat("  Correlaciones máximas:", round(max(cor_mat[upper.tri(cor_mat)]), 3), "\n\n")
   
@@ -69,10 +69,10 @@ eda_exhaustivo <- function(datos, nombre_dataset, var_respuesta) {
 # MODELO 1: REGRESIÓN LINEAL (trees)
 # ==============================================================================
 
-cat("╔═══════════════════════════════════════════════════════════════╗\n")
-cat("║  MODELO 1: REGRESIÓN LINEAL                                 ║\n")
-cat("║  Dataset: trees | Familia: Gaussiana | Enlace: Identidad    ║\n")
-cat("╚═══════════════════════════════════════════════════════════════╝\n")
+cat("+---------------------------------------------------------------+\n")
+cat("|  MODELO 1: REGRESIÓN LINEAL                                 |\n")
+cat("|  Dataset: trees | Familia: Gaussiana | Enlace: Identidad    |\n")
+cat("+---------------------------------------------------------------+\n")
 
 df_lineal <- eda_exhaustivo(trees, "Dataset: trees (Regresión Lineal)", "Volume")
 
@@ -80,7 +80,7 @@ df_lineal <- eda_exhaustivo(trees, "Dataset: trees (Regresión Lineal)", "Volume
 p1 <- ggplot(df_lineal, aes(x = Volume)) +
   geom_histogram(aes(y = ..density..), bins = 8, fill = "steelblue", alpha = 0.7) +
   geom_density(color = "darkblue", size = 1) +
-  labs(title = "Distribución de Volume", x = "Volume (pies³)") +
+  labs(title = "Distribución de Volume", x = "Volume (pies)") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
 p2 <- ggplot(df_lineal, aes(x = Girth, y = Volume)) +
@@ -88,7 +88,7 @@ p2 <- ggplot(df_lineal, aes(x = Girth, y = Volume)) +
   geom_smooth(method = "loess", se = TRUE, color = "red", fill = "pink") +
   geom_smooth(method = "lm", se = FALSE, color = "blue", linetype = "dashed") +
   labs(title = "Relación Bivariada: Girth vs Volume (con LOESS)",
-       x = "Circunferencia (in)", y = "Volumen (ft³)") +
+       x = "Circunferencia (in)", y = "Volumen (ft)") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
 png("plots/01_lineal_histograma.png", width = 800, height = 600, res = 300)
@@ -120,11 +120,11 @@ cat(" Modelo 1 completado\n\n")
 # MODELO 2: REGRESIÓN LOGÍSTICA BINARIA (PimaIndiansDiabetes)
 # ==============================================================================
 
-cat("╔═══════════════════════════════════════════════════════════════╗\n")
-cat("║  MODELO 2: REGRESIÓN LOGÍSTICA BINARIA                       ║\n")
-cat("║  Dataset: PimaIndiansDiabetes | Familia: Binomial            ║\n")
-cat("║  Enlace: Logit                                              ║\n")
-cat("╚═══════════════════════════════════════════════════════════════╝\n")
+cat("+---------------------------------------------------------------+\n")
+cat("|  MODELO 2: REGRESIÓN LOGÍSTICA BINARIA                       |\n")
+cat("|  Dataset: PimaIndiansDiabetes | Familia: Binomial            |\n")
+cat("|  Enlace: Logit                                              |\n")
+cat("+---------------------------------------------------------------+\n")
 
 data(PimaIndiansDiabetes, package = "mlbench")
 df_bin <- PimaIndiansDiabetes %>% distinct() %>% na.omit() %>%
@@ -192,11 +192,11 @@ cat(" Modelo 2 completado\n\n")
 # MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE (penguins)
 # ==============================================================================
 
-cat("╔═══════════════════════════════════════════════════════════════╗\n")
-cat("║  MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE                    ║\n")
-cat("║  Dataset: penguins | Familia: Multinomial                    ║\n")
-cat("║  Clases: Adelie, Chinstrap, Gentoo                           ║\n")
-cat("╚═══════════════════════════════════════════════════════════════╝\n")
+cat("+---------------------------------------------------------------+\n")
+cat("|  MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE                    |\n")
+cat("|  Dataset: penguins | Familia: Multinomial                    |\n")
+cat("|  Clases: Adelie, Chinstrap, Gentoo                           |\n")
+cat("+---------------------------------------------------------------+\n")
 
 df_multi <- penguins %>% select(species, flipper_length_mm, bill_length_mm,
                                 bill_depth_mm, body_mass_g) %>%
@@ -258,11 +258,11 @@ cat(" Modelo 3 completado\n\n")
 # MODELO 4: REGRESIÓN DE POISSON (quine)
 # ==============================================================================
 
-cat("╔═══════════════════════════════════════════════════════════════╗\n")
-cat("║  MODELO 4: REGRESIÓN DE POISSON                              ║\n")
-cat("║  Dataset: quine | Familia: Poisson                           ║\n")
-cat("║  Enlace: Log                                                 ║\n")
-cat("╚═══════════════════════════════════════════════════════════════╝\n")
+cat("+---------------------------------------------------------------+\n")
+cat("|  MODELO 4: REGRESIÓN DE POISSON                              |\n")
+cat("|  Dataset: quine | Familia: Poisson                           |\n")
+cat("|  Enlace: Log                                                 |\n")
+cat("+---------------------------------------------------------------+\n")
 
 df_poisson <- quine %>% distinct() %>% na.omit()
 
@@ -315,10 +315,10 @@ cat(" Modelo 4 completado\n\n")
 # RESUMEN FINAL
 # ==============================================================================
 
-cat("╔════════════════════════════════════════════════════════════════╗\n")
-cat("║  PROYECTO COMPLETADO AL 100%                                 ║\n")
-cat("║  Gráficos generados: 12 PNG a 300 DPI                        ║\n")
-cat("║  Métricas exportadas: 5 CSV en resultados/                   ║\n")
-cat("║  Modelos GLM implementados: 4/4                              ║\n")
-cat("║  Metodología EDA aplicada: Exhaustiva (Pasos 1-5)           ║\n")
-cat("╚════════════════════════════════════════════════════════════════╝\n")
+cat("+----------------------------------------------------------------+\n")
+cat("|  PROYECTO COMPLETADO AL 100%                                 |\n")
+cat("|  Gráficos generados: 12 PNG a 300 DPI                        |\n")
+cat("|  Métricas exportadas: 5 CSV en resultados/                   |\n")
+cat("|  Modelos GLM implementados: 4/4                              |\n")
+cat("|  Metodología EDA aplicada: Exhaustiva (Pasos 1-5)           |\n")
+cat("+----------------------------------------------------------------+\n")
