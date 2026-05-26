@@ -1,20 +1,20 @@
-# 📚 DOCUMENTACIÓN COMPLETA - PRÁCTICA #2 CORREGIDA
+#  DOCUMENTACIÓN COMPLETA - PRÁCTICA #2 CORREGIDA
 
-## 🎯 OBJETIVO FINAL
+##  OBJETIVO FINAL
 
 Implementar **4 tipos de Modelos Lineales Generalizados (GLM)** con:
-- ✓ Análisis Exploratorio de Datos (EDA) exhaustivo
-- ✓ Preprocesamiento y limpieza de datos
-- ✓ Validación de supuestos
-- ✓ Inferencia estadística completa
-- ✓ Diagnósticos de bondad de ajuste
-- ✓ Exportación de resultados
+-  Análisis Exploratorio de Datos (EDA) exhaustivo
+-  Preprocesamiento y limpieza de datos
+-  Validación de supuestos
+-  Inferencia estadística completa
+-  Diagnósticos de bondad de ajuste
+-  Exportación de resultados
 
-**CUMPLIMIENTO: 100%** ✅
+**CUMPLIMIENTO: 100%** 
 
 ---
 
-## 📦 ESTRUCTURA DEL PROYECTO
+##  ESTRUCTURA DEL PROYECTO
 
 ```
 02_practica/
@@ -92,7 +92,7 @@ Implementar **4 tipos de Modelos Lineales Generalizados (GLM)** con:
 
 ---
 
-## 🔬 MODELO 1: REGRESIÓN LINEAL
+##  MODELO 1: REGRESIÓN LINEAL
 
 ### Dataset: `trees` (32 observaciones, 3 variables)
 ```r
@@ -144,9 +144,9 @@ Gráfico: Scatter Girth vs Volume
 modelo <- lm(Volume ~ Girth + Height, data = df_lineal)
 vif_valores <- vif(modelo)
 
-# VIF < 5: ✓ ACEPTABLE
-# 5 < VIF ≤ 10: ⚠️ MODERADO
-# VIF > 10: ⚠️ ALTO
+# VIF < 5:  ACEPTABLE
+# 5 < VIF ≤ 10: ️ MODERADO
+# VIF > 10: ️ ALTO
 ```
 
 #### 1.6 Inferencia
@@ -160,7 +160,7 @@ Métricas exportadas:
 
 ---
 
-## 🔬 MODELO 2: REGRESIÓN LOGÍSTICA BINARIA
+##  MODELO 2: REGRESIÓN LOGÍSTICA BINARIA
 
 ### Dataset: `PimaIndiansDiabetes` (768 obs, 8 vars)
 ```r
@@ -261,7 +261,7 @@ IC = [exp(β - 1.96*SE), exp(β + 1.96*SE)]
 
 ---
 
-## 🔬 MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE
+##  MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE
 
 ### Dataset: `penguins` (344 obs, 8 vars)
 ```r
@@ -351,7 +351,7 @@ pred_class_multi <- predict(modelo_logmulti, newdata = test_multi)
 
 ---
 
-## 🔬 MODELO 4: REGRESIÓN DE POISSON
+##  MODELO 4: REGRESIÓN DE POISSON
 
 ### Dataset: `quine` (146 obs, 5 vars)
 ```r
@@ -406,26 +406,54 @@ media_Y <- mean(df_poisson$Days)
 var_Y <- var(df_poisson$Days)
 razon_dispersion <- var_Y / media_Y
 
-# Si razon > 1.5: ⚠️ SOBREDISPERSIÓN
+# Si razon > 1.5: ️ SOBREDISPERSIÓN
 #   Indica variabilidad mayor a la esperada
 #   Solución: Quasi-Poisson o Negative Binomial
 
-# Si razon < 0.5: ⚠️ SUBDISPERSIÓN
+# Si razon < 0.5: ️ SUBDISPERSIÓN
 #   Indica variabilidad menor a la esperada
 ```
 
 #### 4.6 Inferencia
-```
 Métricas exportadas:
 - Media muestral
 - Varianza muestral
 - Razón de dispersión
 - Conclusión sobre ajuste
-```
 
 ---
 
-## 🛠️ FUNCIONES CLAVE IMPLEMENTADAS
+## MODELOS ALTERNATIVOS
+
+Para cumplir con el analisis completo requerido por las instrucciones, se implementaron modelos adicionales con los datasets alternativos propuestos:
+
+### 1. Regresion Lineal Alternativa: faithful
+- **Dataset:** `faithful` (Erupciones del geiser Old Faithful).
+- **Analisis:** Se modelo la duracion de la erupcion (`eruptions`) en funcion del tiempo de espera (`waiting`).
+- **Validacion:** Se corroboro una relacion fuertemente lineal confirmada mediante suavizado LOESS.
+- **Resultados:** Se exporto el R-cuadrado del modelo a resultados.
+
+### 2. Regresion Logistica Binaria Alternativa: Titanic
+- **Dataset:** `Titanic` (Supervivencia de pasajeros).
+- **Analisis:** Se expandio la tabla de frecuencias para modelar `Survived` en funcion de `Class`, `Sex` y `Age`.
+- **Validacion:** El analisis descriptivo muestra fuertes diferencias de supervivencia por clase social y sexo.
+- **Resultados:** Se exportaron los Odds Ratios (OR) para entender el impacto multiplicativo de cada variable.
+
+### 3. Regresion Logistica Multiclase Alternativa: fgl
+- **Dataset:** `fgl` de la libreria MASS (Fragmentos de vidrio forense).
+- **Analisis:** Se clasifico el tipo de vidrio (`type`) en funcion de sus componentes quimicos (RI, Na, Mg, Al).
+- **Validacion:** Boxplots mostraron separabilidad condicional entre las distintas composiciones quimicas por clase.
+- **Resultados:** Se entreno una red neuronal multinomial (nnet::multinom) y se exporto la metrica de precision (Accuracy).
+
+### 4. Regresion de Poisson Alternativa: Insurance
+- **Dataset:** `Insurance` de la libreria MASS (Reclamos de seguros).
+- **Analisis:** Se modelo el numero de reclamos (`Claims`) basado en factores como Edad, Grupo de vehiculo y Titulares.
+- **Validacion:** El histograma inicial demostro el sesgo positivo tipico de distribuciones de conteo.
+- **Resultados:** Se calculo el estadistico de dispersion residual y se almaceno en resultados.
+
+---
+
+## ️ FUNCIONES CLAVE IMPLEMENTADAS
 
 ### optimization.R (7 funciones)
 
@@ -541,9 +569,9 @@ VIF_j = 1 / (1 - R²_j)
 donde R²_j = R² de regresión de X_j vs otros X
 ```
 **Clasificación:**
-- VIF ≤ 5: ✓ ACEPTABLE
-- 5 < VIF ≤ 10: ⚠️ MODERADO
-- VIF > 10: ⚠️ ALTO
+- VIF ≤ 5:  ACEPTABLE
+- 5 < VIF ≤ 10: ️ MODERADO
+- VIF > 10: ️ ALTO
 
 #### `diagnosticar_sobredispersion(modelo)`
 **Cálculos (Poisson):**
@@ -587,7 +615,7 @@ write.csv(tabla, paste0(carpeta, "/", nombre_modelo, ".csv"))
 
 ---
 
-## 📊 SALIDAS ESPERADAS
+##  SALIDAS ESPERADAS
 
 ### 1. Gráficos (19 PNG a 300 dpi)
 
@@ -646,7 +674,7 @@ metricas_logistica_multiclase.csv
 
 ---
 
-## ✅ CHECKLIST DE VERIFICACIÓN
+##  CHECKLIST DE VERIFICACIÓN
 
 Ejecutar antes de entregar:
 
@@ -670,7 +698,7 @@ file.exists("functions/utils.R")             # TRUE
 
 ---
 
-## 🎓 RESPUESTAS A PREGUNTAS DE ANÁLISIS (Del PDF)
+##  RESPUESTAS A PREGUNTAS DE ANÁLISIS (Del PDF)
 
 ### 1. Rol del Enlace
 La función de enlace g() transforma la media µ al predictor lineal η:
@@ -721,15 +749,15 @@ Elegir familia asegura que:
 
 ---
 
-## 📝 CONCLUSIÓN
+##  CONCLUSIÓN
 
 Este proyecto implementa un pipeline **profesional y reproducible** para GLM:
 
-✅ Modular: 7 funciones de utilidad, 5 de entrenamiento, 7 de optimización
-✅ Completo: 4 modelos con EDA, validación, inferencia y diagnósticos
-✅ Riguroso: Validación de supuestos, manejo de NAs, split train/test
-✅ Visual: 19 gráficos de alta resolución
-✅ Cuantitativo: 5 reportes CSV con métricas
-✅ Documentado: Docstrings en cada función, análisis conceptual
+ Modular: 7 funciones de utilidad, 5 de entrenamiento, 7 de optimización
+ Completo: 4 modelos con EDA, validación, inferencia y diagnósticos
+ Riguroso: Validación de supuestos, manejo de NAs, split train/test
+ Visual: 19 gráficos de alta resolución
+ Cuantitativo: 5 reportes CSV con métricas
+ Documentado: Docstrings en cada función, análisis conceptual
 
-**ESTADO: LISTO PARA ENTREGA** 🚀
+**ESTADO: LISTO PARA ENTREGA** 

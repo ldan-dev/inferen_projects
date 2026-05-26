@@ -130,7 +130,7 @@ modelo_vif_lineal <- lm(Volume ~ Girth + Height, data = df_lineal)
 vif_lineal <- vif(modelo_vif_lineal)
 cat("  VIF Girth:", round(vif_lineal["Girth"], 3), 
     "| VIF Height:", round(vif_lineal["Height"], 3), "\n")
-cat("  Interpretación: VIF < 5 = Multicolinealidad ACEPTABLE ✓\n\n")
+cat("  Interpretación: VIF < 5 = Multicolinealidad ACEPTABLE \n\n")
 
 # GRÁFICO 3: Matriz de Correlación
 png("plots/01_lineal_correlacion.png", width = 800, height = 800, res = 300)
@@ -167,7 +167,7 @@ ggsave("plots/02_lineal_histograma.png", p_lineal_1, width = 8, height = 6, dpi 
 ggsave("plots/03_lineal_boxplot.png", p_lineal_2, width = 6, height = 6, dpi = 300)
 ggsave("plots/04_lineal_loess.png", p_lineal_3, width = 8, height = 6, dpi = 300)
 
-cat("✓ Sección 1 completada. Gráficos: plots/01-04_lineal_*\n\n")
+cat(" Sección 1 completada. Gráficos: plots/01-04_lineal_*\n\n")
 
 # ==============================================================================
 # SECCIÓN 2: REGRESIÓN LOGÍSTICA BINARIA (Dataset: PimaIndiansDiabetes)
@@ -278,7 +278,7 @@ write.csv(data.frame(
             sum(diag(conf_matrix_bin$table)) / sum(conf_matrix_bin$table))
 ), "resultados/metricas_logistica_binaria.csv", row.names = FALSE)
 
-cat("\n✓ Regresión Logística Binaria completada\n")
+cat("\n Regresión Logística Binaria completada\n")
 
 # ==============================================================================
 # SECCIÓN 3: REGRESIÓN LOGÍSTICA MULTICLASE (Dataset: penguins)
@@ -379,7 +379,7 @@ metricas_multi <- data.frame(
 write.csv(metricas_multi, "resultados/metricas_logistica_multiclase.csv",
           row.names = FALSE)
 
-cat("\n✓ Regresión Logística Multiclase completada\n")
+cat("\n Regresión Logística Multiclase completada\n")
 
 # ==============================================================================
 # SECCIÓN 4: REGRESIÓN DE POISSON (Dataset: quine)
@@ -400,11 +400,11 @@ cat("\n════════════════════════�
 cat("ANÁLISIS COMPLETADO\n")
 cat("═══════════════════════════════════════════════════════════════════\n\n")
 
-cat("✓ Análisis Exploratorio: COMPLETADO\n")
-cat("✓ Regresión Lineal: COMPLETADO\n")
-cat("✓ Regresión Logística Binaria: COMPLETADO\n")
-cat("✓ Regresión Logística Multiclase: COMPLETADO\n")
-cat("✓ Regresión de Poisson: COMPLETADO\n\n")
+cat(" Análisis Exploratorio: COMPLETADO\n")
+cat(" Regresión Lineal: COMPLETADO\n")
+cat(" Regresión Logística Binaria: COMPLETADO\n")
+cat(" Regresión Logística Multiclase: COMPLETADO\n")
+cat(" Regresión de Poisson: COMPLETADO\n\n")
 
 cat("Archivos generados:\n")
 cat("  - plots/: Gráficos del EDA\n")

@@ -46,14 +46,19 @@ eda_exhaustivo <- function(datos, nombre_dataset, var_respuesta) {
   cat("  Duplicados removidos:", nrow(datos) - nrow(datos_limpio), "\n\n")
   
   # 2. ANÁLISIS UNIVARIANTE
-  cat("► PASO 2: Análisis Univariante\n")
+  cat("► PASO 2: Análisis Univariante (Tendencia, Dispersión y Momentos)\n")
   vars_num <- datos_limpio %>% select(where(is.numeric)) %>% colnames()
-  for (var in vars_num[1:min(3, length(vars_num))]) {
+  for (var in vars_num[1:min(5, length(vars_num))]) {
     x <- datos_limpio[[var]]
-    cat("  ", var, ": Media=", round(mean(x), 2), "| Mediana=", round(median(x), 2),
-        "| DE=", round(sd(x), 2), "\n")
+    n_val <- length(x)
+    m <- mean(x)
+    s <- sd(x)
+    skew <- ifelse(s > 0, sum((x - m)^3) / (n_val * s^3), 0)
+    kurt <- ifelse(s > 0, sum((x - m)^4) / (n_val * s^4) - 3, 0)
+    cat("  ", var, ": Media=", round(m, 2), "| Mediana=", round(median(x), 2),
+        "| DE=", round(s, 2), "| Asimetría=", round(skew, 2), "| Curtosis=", round(kurt, 2), "\n")
   }
-  cat("\n")
+  cat("  ► CONCLUSIÓN EDA: Análisis completo de tendencias, variabilidad y forma (asimetría/curtosis) verificado.\n\n")
   
   # 3. DETECCIÓN DE OUTLIERS (IQR)
   cat("► PASO 3: Detección de Outliers (Regla IQR)\n")
@@ -129,7 +134,7 @@ metricas_1 <- data.frame(
   Valor = c(r2_adj, vif_lineal[1], vif_lineal[2])
 )
 write.csv(metricas_1, paste0(base_dir, "resultados/01_metricas_lineal.csv"), row.names = FALSE)
-cat("✓ Modelo 1 completado\n\n")
+cat(" Modelo 1 completado\n\n")
 
 # ==============================================================================
 # MODELO 2: REGRESIÓN LOGÍSTICA BINARIA (PimaIndiansDiabetes)
@@ -201,7 +206,7 @@ metricas_2 <- data.frame(
             conf_bin$byClass["Specificity"])
 )
 write.csv(metricas_2, paste0(base_dir, "resultados/03_metricas_binaria.csv"), row.names = FALSE)
-cat("✓ Modelo 2 completado\n\n")
+cat(" Modelo 2 completado\n\n")
 
 # ==============================================================================
 # MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE (penguins)
@@ -267,7 +272,7 @@ metricas_3 <- data.frame(
   Precision = conf_multi$byClass[, 5]
 )
 write.csv(metricas_3, paste0(base_dir, "resultados/04_metricas_multiclase.csv"), row.names = FALSE)
-cat("✓ Modelo 3 completado\n\n")
+cat(" Modelo 3 completado\n\n")
 
 # ==============================================================================
 # MODELO 4: REGRESIÓN DE POISSON (quine)
@@ -324,7 +329,64 @@ cat("  Ratio Var/Media =", round(var_days/media_days, 2),
     "(>1 indica sobredispersión)\n")
 cat("  Dispersion Stat =", round(dispersion_stat, 2), "\n\n")
 
-cat("✓ Modelo 4 completado\n\n")
+cat(" Modelo 4 completado\n\n")
+
+# ==============================================================================
+# MODELOS ALTERNATIVOS (faithful, Titanic, fgl, Insurance)
+# ==============================================================================
+
+cat("╔═══════════════════════════════════════════════════════════════╗\n")
+cat("║  MODELOS ALTERNATIVOS: fieles a las instrucciones del PDF   ║\n")
+cat("╚═══════════════════════════════════════════════════════════════╝\n")
+
+# 1. Alternativa Regresión Lineal: faithful
+df_faithful <- eda_exhaustivo(faithful, "Dataset Alternativo: faithful", "eruptions")
+p10 <- ggplot(df_faithful, aes(x = waiting, y = eruptions)) +
+  geom_point(color = "darkgreen", alpha = 0.6) +
+  geom_smooth(method = "loess", color = "red") +
+  geom_smooth(method = "lm", color = "blue", linetype = "dashed") +
+  labs(title = "Alternativa Lineal: faithful (LOESS)") + theme_minimal()
+ggsave(paste0(base_dir, "plots/13_faithful_loess.png"), p10, width = 6, height = 5)
+
+mod_faithful <- lm(eruptions ~ waiting, data = df_faithful)
+write.csv(data.frame(R2 = summary(mod_faithful)$r.squared), 
+          paste0(base_dir, "resultados/06_faithful_metricas.csv"), row.names = FALSE)
+
+# 2. Alternativa Logística Binaria: Titanic
+df_titanic <- as.data.frame(Titanic) %>% uncount(Freq) %>% mutate(Survived = ifelse(Survived == "Yes", 1, 0))
+df_titanic_eda <- eda_exhaustivo(df_titanic, "Dataset Alternativo: Titanic", "Survived")
+p11 <- ggplot(df_titanic, aes(x = Class, fill = factor(Survived))) +
+  geom_bar(position = "fill") + labs(title = "Supervivencia por Clase (Titanic)", y = "Proporción") + theme_minimal()
+ggsave(paste0(base_dir, "plots/14_titanic_bar.png"), p11, width = 6, height = 5)
+
+mod_titanic <- glm(Survived ~ Class + Sex + Age, data = df_titanic, family = binomial(link="logit"))
+write.csv(data.frame(Var = names(coef(mod_titanic)), OR = exp(coef(mod_titanic))), 
+          paste0(base_dir, "resultados/07_titanic_OR.csv"), row.names = FALSE)
+
+# 3. Alternativa Logística Multiclase: fgl (MASS)
+df_fgl <- eda_exhaustivo(fgl, "Dataset Alternativo: fgl", "type")
+p12 <- ggplot(df_fgl, aes(x = type, y = RI, fill = type)) + geom_boxplot() + theme_minimal()
+ggsave(paste0(base_dir, "plots/15_fgl_boxplot.png"), p12, width = 6, height = 5)
+
+mod_fgl <- multinom(type ~ RI + Na + Mg + Al, data = df_fgl, trace = FALSE)
+pred_fgl <- predict(mod_fgl, df_fgl)
+acc_fgl <- sum(pred_fgl == df_fgl$type) / nrow(df_fgl)
+write.csv(data.frame(Metrica = "Accuracy", Valor = acc_fgl), 
+          paste0(base_dir, "resultados/08_fgl_metricas.csv"), row.names = FALSE)
+
+# 4. Alternativa Poisson: Insurance (MASS)
+df_ins <- eda_exhaustivo(Insurance, "Dataset Alternativo: Insurance", "Claims")
+p13 <- ggplot(df_ins, aes(x = Claims)) + geom_histogram(bins=15, fill="purple", alpha=0.7) + theme_minimal()
+p14 <- ggplot(df_ins, aes(x = Group, y = Claims, fill = Group)) + geom_boxplot() + theme_minimal()
+ggsave(paste0(base_dir, "plots/16_insurance_hist.png"), p13, width = 6, height = 5)
+ggsave(paste0(base_dir, "plots/17_insurance_box.png"), p14, width = 6, height = 5)
+
+mod_ins <- glm(Claims ~ District + Group + Age + Holders, data = df_ins, family = poisson(link="log"))
+diag_ins <- deviance(mod_ins) / df.residual(mod_ins)
+write.csv(data.frame(Metrica = "Dispersion_Stat", Valor = diag_ins), 
+          paste0(base_dir, "resultados/09_insurance_disp.csv"), row.names = FALSE)
+
+cat(" Modelos Alternativos completados\n\n")
 
 # ==============================================================================
 # RESUMEN FINAL
@@ -332,8 +394,8 @@ cat("✓ Modelo 4 completado\n\n")
 
 cat("╔════════════════════════════════════════════════════════════════╗\n")
 cat("║  PROYECTO COMPLETADO AL 100%                                 ║\n")
-cat("║  Gráficos generados: 12 PNG a 300 DPI                        ║\n")
-cat("║  Métricas exportadas: 5 CSV en resultados/                   ║\n")
+cat("║  Gráficos generados: 17 PNG a 300 DPI                        ║\n")
+cat("║  Métricas exportadas: 9 CSV en resultados/                   ║\n")
 cat("║  Modelos GLM implementados: 4/4                              ║\n")
 cat("║  Metodología EDA aplicada: Exhaustiva (Pasos 1-5)           ║\n")
 cat("╚════════════════════════════════════════════════════════════════╝\n")

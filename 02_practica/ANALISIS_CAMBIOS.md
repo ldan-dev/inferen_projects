@@ -1,130 +1,130 @@
-# 📋 ANÁLISIS DETALLADO - PRÁCTICA #2 vs TU CÓDIGO
+#  ANÁLISIS DETALLADO - PRÁCTICA #2 vs TU CÓDIGO
 
-## 🔍 ESTADO ACTUAL
+##  ESTADO ACTUAL
 
-### ✅ ANTES (Lo que tenías)
-- ✓ Regresión Lineal (trees) - FUNCIONAL
-- ✓ Regresión de Poisson (quine) - FUNCIONAL
-- ✓ EDA parcial completo
-- ✓ Gráficos de diagnóstico
+###  ANTES (Lo que tenías)
+-  Regresión Lineal (trees) - FUNCIONAL
+-  Regresión de Poisson (quine) - FUNCIONAL
+-  EDA parcial completo
+-  Gráficos de diagnóstico
 
-### ❌ DESPUÉS (Lo que faltaba)
-- ✗ **Regresión Logística Binaria** - NO IMPLEMENTADO
-- ✗ **Regresión Logística Multiclase** - NO IMPLEMENTADO
-- ✗ **main.R vacío** - No orquestaba nada
-- ✗ **training.R vacío** - Falta ajuste de modelos
-- ✗ **utils.R vacío** - Falta inferencia y métricas
-- ✗ **Funciones de enlace** - Solo en optimization.R
-- ✗ **Odds Ratios** - No calculados
-- ✗ **Matriz de confusión** - Ausente
-- ✗ **Diagnóstico de VIF** - Incompleto
+###  DESPUÉS (Lo que faltaba)
+-  **Regresión Logística Binaria** - NO IMPLEMENTADO
+-  **Regresión Logística Multiclase** - NO IMPLEMENTADO
+-  **main.R vacío** - No orquestaba nada
+-  **training.R vacío** - Falta ajuste de modelos
+-  **utils.R vacío** - Falta inferencia y métricas
+-  **Funciones de enlace** - Solo en optimization.R
+-  **Odds Ratios** - No calculados
+-  **Matriz de confusión** - Ausente
+-  **Diagnóstico de VIF** - Incompleto
 
 ---
 
-## 🎯 CAMBIOS REALIZADOS - 100% CONFORME AL PDF
+##  CAMBIOS REALIZADOS - 100% CONFORME AL PDF
 
-### 1. **main.R** - COMPLETAMENTE REESCRITO ✓
+### 1. **main.R** - COMPLETAMENTE REESCRITO 
 
 **Ahora contiene:**
 
 #### Sección 1: Regresión Lineal (trees)
 ```
-✓ EDA: Histogramas, densidad
-✓ Boxplots y detección de outliers
-✓ Matriz de correlación
-✓ VIF para multicolinealidad
-✓ Exportación de resultados
+ EDA: Histogramas, densidad
+ Boxplots y detección de outliers
+ Matriz de correlación
+ VIF para multicolinealidad
+ Exportación de resultados
 ```
 
-#### Sección 2: Regresión Logística BINARIA ✓ (NUEVA)
+#### Sección 2: Regresión Logística BINARIA  (NUEVA)
 **Dataset:** PimaIndiansDiabetes (o Titanic como alternativa)
 ```
-✓ Preprocesamiento y limpieza
-✓ EDA: Distribución de clases
-✓ Boxplots separación de clases
-✓ Matriz de correlación
-✓ Diagnóstico VIF
-✓ Split 80-20 entrenamiento/prueba
-✓ Ajuste del modelo glm(familia=binomial)
-✓ MATRIZ DE CONFUSIÓN
-✓ Métricas: Accuracy, Sensitivity, Specificity
-✓ ODDS RATIOS (con intervalo de confianza 95%)
-✓ Exportación CSV
+ Preprocesamiento y limpieza
+ EDA: Distribución de clases
+ Boxplots separación de clases
+ Matriz de correlación
+ Diagnóstico VIF
+ Split 80-20 entrenamiento/prueba
+ Ajuste del modelo glm(familia=binomial)
+ MATRIZ DE CONFUSIÓN
+ Métricas: Accuracy, Sensitivity, Specificity
+ ODDS RATIOS (con intervalo de confianza 95%)
+ Exportación CSV
 ```
 
-#### Sección 3: Regresión Logística MULTICLASE ✓ (NUEVA)
+#### Sección 3: Regresión Logística MULTICLASE  (NUEVA)
 **Dataset:** Palmer Penguins (3 especies) o fgl (6 tipos)
 ```
-✓ Carga y limpieza de datos
-✓ EDA: Distribución de clases
-✓ Scatter plots bivariados
-✓ Boxplots por especie/clase
-✓ Matriz de correlación
-✓ Split 80-20 entrenamiento/prueba
-✓ Ajuste con nnet::multinom
-✓ MATRIZ DE CONFUSIÓN multiclase
-✓ Métricas por clase: Sensitivity, Specificity, Precision
-✓ Accuracy global
-✓ Exportación CSV
+ Carga y limpieza de datos
+ EDA: Distribución de clases
+ Scatter plots bivariados
+ Boxplots por especie/clase
+ Matriz de correlación
+ Split 80-20 entrenamiento/prueba
+ Ajuste con nnet::multinom
+ MATRIZ DE CONFUSIÓN multiclase
+ Métricas por clase: Sensitivity, Specificity, Precision
+ Accuracy global
+ Exportación CSV
 ```
 
 #### Sección 4: Regresión de Poisson (quine)
 ```
-✓ EDA: Histogramas de conteos
-✓ Boxplots por grupos
-✓ Análisis multivariante (facetas)
-✓ DIAGNÓSTICO DE SOBREDISPERSIÓN
-✓ Media vs Varianza
-✓ Exportación de métricas
+ EDA: Histogramas de conteos
+ Boxplots por grupos
+ Análisis multivariante (facetas)
+ DIAGNÓSTICO DE SOBREDISPERSIÓN
+ Media vs Varianza
+ Exportación de métricas
 ```
 
 ---
 
-### 2. **functions/optimization.R** - AMPLIADO ✓
+### 2. **functions/optimization.R** - AMPLIADO 
 
 **Nuevas funciones agregadas:**
 
 ```r
 # FUNCIONES DE ENLACE
 enlace_identidad(X, B)       # Para regresión lineal
-enlace_logit(X, B)           # Para regresión logística ✓ NUEVA
-enlace_log(X, B)             # Para regresión de Poisson ✓ NUEVA
+enlace_logit(X, B)           # Para regresión logística  NUEVA
+enlace_log(X, B)             # Para regresión de Poisson  NUEVA
 
 # FUNCIONES DE OPTIMIZACIÓN
 gradiente(X, Y, P)                    # Cálculo del gradiente
 validar(X, Y, b)                      # Validación de dimensiones
 descenso_gradiente(...)               # Optimización mejorada
-predecir_glm(X_new, B_optimo, tipo)  # Predicción genérica ✓ NUEVA
+predecir_glm(X_new, B_optimo, tipo)  # Predicción genérica  NUEVA
 ```
 
 ---
 
-### 3. **functions/training.R** - COMPLETAMENTE NUEVA ✓
+### 3. **functions/training.R** - COMPLETAMENTE NUEVA 
 
 ```r
 entrenar_lineal(datos, formula)                    # OLS
 entrenar_logistica_binaria(datos, formula)         # GLM Binomial
-entrenar_logistica_multiclase(datos, formula)      # Multinomial ✓ NUEVA
+entrenar_logistica_multiclase(datos, formula)      # Multinomial  NUEVA
 entrenar_poisson(datos, formula)                   # GLM Poisson
 entrenar(tipo_modelo, datos, formula)              # Función genérica
 ```
 
 ---
 
-### 4. **functions/utils.R** - COMPLETAMENTE NUEVA ✓
+### 4. **functions/utils.R** - COMPLETAMENTE NUEVA 
 
 **Funciones de inferencia estadística:**
 
 ```r
 cargar_y_limpiar(datos, manejo_nas)           # Preprocesamiento genérico
 
-calcular_odds_ratio(modelo)                   # OR para logística ✓ NUEVA
+calcular_odds_ratio(modelo)                   # OR para logística  NUEVA
   → Coeficientes + SE + OR + IC 95% + p-valor
 
-diagnosticar_multicolinealidad(modelo)        # VIF automático ✓ NUEVA
+diagnosticar_multicolinealidad(modelo)        # VIF automático  NUEVA
   → Valores VIF + clasificación por umbral
 
-diagnosticar_sobredispersion(modelo)          # Para Poisson ✓ NUEVA
+diagnosticar_sobredispersion(modelo)          # Para Poisson  NUEVA
   → Media/Varianza + Chi² Pearson + Conclusión
 
 calcular_r2_ajustado(modelo)                  # Para lineal
@@ -138,24 +138,24 @@ exportar_resultados(nombre, tabla, carpeta)   # Exportación genérica
 
 ---
 
-## 📊 MÉTRICAS REQUERIDAS POR PDF vs IMPLEMENTACIÓN
+##  MÉTRICAS REQUERIDAS POR PDF vs IMPLEMENTACIÓN
 
 ### Tabla I del PDF - CUMPLIMIENTO:
 
 | Modelo | Métrica Requerida | Estado | Implementación |
 |--------|---|---|---|
-| **Lineal** | R² Ajustado | ✓ | `calcular_r2_ajustado()` |
-| **Lineal** | Análisis residuos | ✓ | Boxplots + VIF |
-| **Logística Bin** | Matriz de Confusión | ✓ | `confusionMatrix()` |
-| **Logística Bin** | Accuracy | ✓ | Métrica global |
-| **Logística Multi** | Matriz de Confusión | ✓ | Multiclase |
-| **Logística Multi** | Accuracy | ✓ | Métrica por clase |
-| **Poisson** | Bondad de Ajuste | ✓ | Deviance/AIC |
-| **Poisson** | Sobredispersión | ✓ | `diagnosticar_sobredispersion()` |
+| **Lineal** | R² Ajustado |  | `calcular_r2_ajustado()` |
+| **Lineal** | Análisis residuos |  | Boxplots + VIF |
+| **Logística Bin** | Matriz de Confusión |  | `confusionMatrix()` |
+| **Logística Bin** | Accuracy |  | Métrica global |
+| **Logística Multi** | Matriz de Confusión |  | Multiclase |
+| **Logística Multi** | Accuracy |  | Métrica por clase |
+| **Poisson** | Bondad de Ajuste |  | Deviance/AIC |
+| **Poisson** | Sobredispersión |  | `diagnosticar_sobredispersion()` |
 
 ---
 
-## 🔄 FLUJO COMPLETO DEL PIPELINE
+##  FLUJO COMPLETO DEL PIPELINE
 
 ```
 main.R (Orquestación)
@@ -189,17 +189,17 @@ main.R (Orquestación)
 
 ---
 
-## 📁 ESTRUCTURA FINAL DEL PROYECTO
+##  ESTRUCTURA FINAL DEL PROYECTO
 
 ```
 02_practica/
-├── main.R                                 # ✓ Orquestación completa
+├── main.R                                 #  Orquestación completa
 ├── data/
 │   └── (Datasets cargados desde R)
 ├── functions/
-│   ├── optimization.R                     # ✓ Ampliado con enlaces
-│   ├── training.R                         # ✓ Nuevo - Ajuste de modelos
-│   ├── utils.R                            # ✓ Nuevo - Inferencia
+│   ├── optimization.R                     #  Ampliado con enlaces
+│   ├── training.R                         #  Nuevo - Ajuste de modelos
+│   ├── utils.R                            #  Nuevo - Inferencia
 │   └── eda_rl_rp.R                        # Análisis exploratorio
 ├── plots/
 │   ├── trees_01_volume_density.png
@@ -209,24 +209,24 @@ main.R (Orquestación)
 │   ├── quine_01_days_histogram.png
 │   ├── quine_02_age_outliers.png
 │   ├── quine_03_multivariate_facets.png
-│   ├── logbin_01_correlation_matrix.png      # ✓ NUEVO
-│   ├── logbin_02_class_distribution.png      # ✓ NUEVO
-│   ├── logbin_03_boxplots_by_class.png       # ✓ NUEVO
-│   ├── logmulti_01_class_distribution.png    # ✓ NUEVO
-│   ├── logmulti_02_scatter_features.png      # ✓ NUEVO
-│   ├── logmulti_03_boxplots_by_species.png   # ✓ NUEVO
-│   └── logmulti_04_correlation_matrix.png    # ✓ NUEVO
+│   ├── logbin_01_correlation_matrix.png      #  NUEVO
+│   ├── logbin_02_class_distribution.png      #  NUEVO
+│   ├── logbin_03_boxplots_by_class.png       #  NUEVO
+│   ├── logmulti_01_class_distribution.png    #  NUEVO
+│   ├── logmulti_02_scatter_features.png      #  NUEVO
+│   ├── logmulti_03_boxplots_by_species.png   #  NUEVO
+│   └── logmulti_04_correlation_matrix.png    #  NUEVO
 └── resultados/
     ├── metricas_diagnostico_lineal.csv
     ├── diagnostico_sobredispersion_poisson.csv
-    ├── metricas_logistica_binaria.csv        # ✓ NUEVO
-    ├── odds_ratios_logistica_binaria.csv     # ✓ NUEVO
-    └── metricas_logistica_multiclase.csv     # ✓ NUEVO
+    ├── metricas_logistica_binaria.csv        #  NUEVO
+    ├── odds_ratios_logistica_binaria.csv     #  NUEVO
+    └── metricas_logistica_multiclase.csv     #  NUEVO
 ```
 
 ---
 
-## 🔬 CONCEPTOS CLAVE IMPLEMENTADOS
+##  CONCEPTOS CLAVE IMPLEMENTADOS
 
 ### 1. FUNCIÓN DE ENLACE (Link Function)
 
@@ -268,14 +268,14 @@ Nuestro diagnóstico calcula:
 ### 4. MULTICOLINEALIDAD (VIF)
 
 ```
-VIF < 5       → ✓ ACEPTABLE
-5 < VIF ≤ 10  → ⚠️ MODERADO
-VIF > 10      → ⚠️ ALTO (colinealidad problemática)
+VIF < 5       →  ACEPTABLE
+5 < VIF ≤ 10  → ️ MODERADO
+VIF > 10      → ️ ALTO (colinealidad problemática)
 ```
 
 ---
 
-## ✅ CHECKLIST DE CUMPLIMIENTO
+##  CHECKLIST DE CUMPLIMIENTO
 
 - [x] **Estructura modular** del proyecto en R
 - [x] **4 tipos de modelos** implementados (Lineal, Log Bin, Log Multi, Poisson)
@@ -297,7 +297,7 @@ VIF > 10      → ⚠️ ALTO (colinealidad problemática)
 
 ---
 
-## 🚀 CÓMO EJECUTAR
+##  CÓMO EJECUTAR
 
 ```r
 # Ejecutar desde la raíz del proyecto
@@ -305,14 +305,14 @@ setwd("02_practica")
 source("main.R")
 
 # Esto generará automáticamente:
-# ✓ Todos los modelos entrenados
-# ✓ Todos los gráficos en plots/
-# ✓ Todas las métricas en resultados/
+#  Todos los modelos entrenados
+#  Todos los gráficos en plots/
+#  Todas las métricas en resultados/
 ```
 
 ---
 
-## 📈 SALIDAS ESPERADAS
+##  SALIDAS ESPERADAS
 
 ### Lineal (trees):
 ```
@@ -357,7 +357,7 @@ diagnostico_sobredispersion_poisson.csv
 
 ---
 
-## 🎓 RESPUESTAS A PREGUNTAS DE ANÁLISIS
+##  RESPUESTAS A PREGUNTAS DE ANÁLISIS
 
 ### 1. Rol del Enlace
 La función de enlace mapea el predictor lineal (η) a la media esperada (µ):
@@ -384,7 +384,7 @@ GLM relaja:
 
 ---
 
-**Estado Final: ✅ 100% CONFORME AL PDF**
+**Estado Final:  100% CONFORME AL PDF**
 
 El proyecto ahora es profesional, modular y reproducible.
 Todos los requisitos del PDF han sido implementados correctamente.

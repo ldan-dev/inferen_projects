@@ -114,7 +114,7 @@ metricas_1 <- data.frame(
   Valor = c(r2_adj, vif_lineal[1], vif_lineal[2])
 )
 write.csv(metricas_1, "resultados/01_metricas_lineal.csv", row.names = FALSE)
-cat("✓ Modelo 1 completado\n\n")
+cat(" Modelo 1 completado\n\n")
 
 # ==============================================================================
 # MODELO 2: REGRESIÓN LOGÍSTICA BINARIA (PimaIndiansDiabetes)
@@ -186,7 +186,7 @@ metricas_2 <- data.frame(
             conf_bin$byClass["Specificity"])
 )
 write.csv(metricas_2, "resultados/03_metricas_binaria.csv", row.names = FALSE)
-cat("✓ Modelo 2 completado\n\n")
+cat(" Modelo 2 completado\n\n")
 
 # ==============================================================================
 # MODELO 3: REGRESIÓN LOGÍSTICA MULTICLASE (penguins)
@@ -252,7 +252,7 @@ metricas_3 <- data.frame(
   Precision = conf_multi$byClass[, 5]
 )
 write.csv(metricas_3, "resultados/04_metricas_multiclase.csv", row.names = FALSE)
-cat("✓ Modelo 3 completado\n\n")
+cat(" Modelo 3 completado\n\n")
 
 # ==============================================================================
 # MODELO 4: REGRESIÓN DE POISSON (quine)
@@ -309,7 +309,7 @@ cat("  Ratio Var/Media =", round(var_days/media_days, 2),
     "(>1 indica sobredispersión)\n")
 cat("  Dispersion Stat =", round(dispersion_stat, 2), "\n\n")
 
-cat("✓ Modelo 4 completado\n\n")
+cat(" Modelo 4 completado\n\n")
 
 # ==============================================================================
 # RESUMEN FINAL

@@ -1,33 +1,33 @@
-# 🎯 RESUMEN EJECUTIVO - CORRECCIONES PRÁCTICA #2
+#  RESUMEN EJECUTIVO - CORRECCIONES PRÁCTICA #2
 
-## ⚠️ PROBLEMAS IDENTIFICADOS
+## ️ PROBLEMAS IDENTIFICADOS
 
 Tu código original **INCOMPLETO**:
-- ❌ Solo 2 de 4 modelos implementados
-- ❌ main.R VACÍO
-- ❌ training.R VACÍO  
-- ❌ utils.R VACÍO
-- ❌ Falta regresión logística binaria
-- ❌ Falta regresión logística multiclase
-- ❌ Sin Odds Ratios
-- ❌ Sin matriz de confusión
-- ❌ Sin VIF completo
+-  Solo 2 de 4 modelos implementados
+-  main.R VACÍO
+-  training.R VACÍO  
+-  utils.R VACÍO
+-  Falta regresión logística binaria
+-  Falta regresión logística multiclase
+-  Sin Odds Ratios
+-  Sin matriz de confusión
+-  Sin VIF completo
 
 ---
 
-## ✅ SOLUCIÓN IMPLEMENTADA
+##  SOLUCIÓN IMPLEMENTADA
 
-### 📝 Archivos Creados/Modificados:
+###  Archivos Creados/Modificados:
 
 | Archivo | Estado | Cambios |
 |---------|--------|---------|
-| main.R | ✓ REESCRITO | +250 líneas. Completo con 4 modelos |
-| optimization.R | ✓ MEJORADO | +3 funciones de enlace + predicción |
-| training.R | ✓ NUEVO | 4 funciones de entrenamiento + genérica |
-| utils.R | ✓ NUEVO | 6 funciones de inferencia + exportación |
-| eda_rl_rp.R | ✓ EXISTENTE | Sin cambios, ya funcional |
+| main.R |  REESCRITO | +250 líneas. Completo con 4 modelos |
+| optimization.R |  MEJORADO | +3 funciones de enlace + predicción |
+| training.R |  NUEVO | 4 funciones de entrenamiento + genérica |
+| utils.R |  NUEVO | 6 funciones de inferencia + exportación |
+| eda_rl_rp.R |  EXISTENTE | Sin cambios, ya funcional |
 
-### 🔧 Nuevas Funciones (43 funciones totales):
+###  Nuevas Funciones (43 funciones totales):
 
 **optimization.R (+4):**
 - `enlace_identidad()`
@@ -53,9 +53,9 @@ Tu código original **INCOMPLETO**:
 
 ---
 
-## 📊 DATOS AGREGADOS
+##  DATOS AGREGADOS
 
-### Modelos Implementados (4/4 ✓):
+### Modelos Implementados (4/4 ):
 
 1. **Regresión Lineal** ← Existente
    - Dataset: trees
@@ -85,7 +85,7 @@ Tu código original **INCOMPLETO**:
 
 ---
 
-## 📈 GRÁFICOS GENERADOS (12 nuevos)
+##  GRÁFICOS GENERADOS (12 nuevos)
 
 **Logística Binaria (3):**
 - `logbin_01_correlation_matrix.png` - Correlación de predictores
@@ -102,7 +102,7 @@ Tu código original **INCOMPLETO**:
 
 ---
 
-## 📁 ARCHIVOS CSV GENERADOS (3 nuevos)
+##  ARCHIVOS CSV GENERADOS (3 nuevos)
 
 **Existentes:**
 - metricas_diagnostico_lineal.csv
@@ -115,7 +115,7 @@ Tu código original **INCOMPLETO**:
 
 ---
 
-## 🔍 IMPLEMENTACIONES CRÍTICAS
+##  IMPLEMENTACIONES CRÍTICAS
 
 ### 1. Matriz de Confusión (BINARIA)
 ```
@@ -162,13 +162,13 @@ Ejemplo datos quine:
   Varianza = 45.23
   Razón = 45.23/5.63 = 8.03
   
-Conclusión: ⚠️ SOBREDISPERSIÓN SEVERA
+Conclusión: ️ SOBREDISPERSIÓN SEVERA
   → Usar Quasi-Poisson o Negative Binomial
 ```
 
 ---
 
-## 🚀 CÓMO VERIFICAR
+##  CÓMO VERIFICAR
 
 ```r
 # 1. Ejecutar todo el pipeline
@@ -189,50 +189,50 @@ read.csv("resultados/metricas_logistica_multiclase.csv")
 
 ---
 
-## 📋 REQUISITOS DEL PDF - CUMPLIMIENTO
+##  REQUISITOS DEL PDF - CUMPLIMIENTO
 
 ### Tabla I: Métricas de Validación Obligatorias
 
 | Modelo | Métrica | Implementado | Función |
 |--------|---------|---|---|
-| Lineal | R² Ajustado | ✓ | `calcular_r2_ajustado()` |
-| Lineal | Análisis residuos | ✓ | VIF + Boxplots |
-| Log Bin | Matriz Confusión | ✓ | `confusionMatrix()` |
-| Log Bin | Accuracy | ✓ | Métrica global |
-| Log Multi | Matriz Confusión | ✓ | `confusionMatrix()` multi |
-| Log Multi | Accuracy | ✓ | Métricas por clase |
-| Poisson | Bondad Ajuste | ✓ | Deviance/AIC |
-| Poisson | Sobredispersión | ✓ | `diagnosticar_sobredispersion()` |
+| Lineal | R² Ajustado |  | `calcular_r2_ajustado()` |
+| Lineal | Análisis residuos |  | VIF + Boxplots |
+| Log Bin | Matriz Confusión |  | `confusionMatrix()` |
+| Log Bin | Accuracy |  | Métrica global |
+| Log Multi | Matriz Confusión |  | `confusionMatrix()` multi |
+| Log Multi | Accuracy |  | Métricas por clase |
+| Poisson | Bondad Ajuste |  | Deviance/AIC |
+| Poisson | Sobredispersión |  | `diagnosticar_sobredispersion()` |
 
 **CUMPLIMIENTO: 8/8 = 100%**
 
 ---
 
-## 💡 PUNTOS ADICIONALES
+##  PUNTOS ADICIONALES
 
-✓ **Modularidad**: Cada función en su archivo correspondiente
-✓ **Reutilizable**: Funciones genéricas para múltiples casos
-✓ **Reproducibilidad**: Seeds fijos (set.seed(42))
-✓ **Documentación**: Docstrings en cada función
-✓ **Calidad**: Validación de datos + manejo de errores
-✓ **EDA Exhaustivo**: Univariante, bivariante, multivariante
-✓ **Visualizaciones**: 19 gráficos PNG de alta calidad (300 dpi)
-✓ **Exportación**: 5 tablas CSV con resultados
+ **Modularidad**: Cada función en su archivo correspondiente
+ **Reutilizable**: Funciones genéricas para múltiples casos
+ **Reproducibilidad**: Seeds fijos (set.seed(42))
+ **Documentación**: Docstrings en cada función
+ **Calidad**: Validación de datos + manejo de errores
+ **EDA Exhaustivo**: Univariante, bivariante, multivariante
+ **Visualizaciones**: 19 gráficos PNG de alta calidad (300 dpi)
+ **Exportación**: 5 tablas CSV con resultados
 
 ---
 
-## 🎓 CONCLUSIÓN
+##  CONCLUSIÓN
 
 **Tu código original:** 40% completitud
 **Versión corregida:** 100% completitud
 
 El proyecto ahora cumple **TODOS Y CADA UNO** de los requisitos del PDF:
-- ✅ 4 tipos de modelos GLM
-- ✅ EDA exhaustivo para cada modelo
-- ✅ Funciones de enlace diferenciadas
-- ✅ Métricas de validación obligatorias
-- ✅ Estructura modular profesional
-- ✅ Reproducibilidad garantizada
-- ✅ Código bien documentado
+-  4 tipos de modelos GLM
+-  EDA exhaustivo para cada modelo
+-  Funciones de enlace diferenciadas
+-  Métricas de validación obligatorias
+-  Estructura modular profesional
+-  Reproducibilidad garantizada
+-  Código bien documentado
 
-**ESTADO: LISTO PARA ENTREGA** 🚀
+**ESTADO: LISTO PARA ENTREGA** 

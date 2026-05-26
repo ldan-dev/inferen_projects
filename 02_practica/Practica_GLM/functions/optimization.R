@@ -142,7 +142,7 @@ descenso_gradiente <- function(X, Y, b, alpha, tolerancia, max_iter, funcion_enl
     cambio <- sqrt(sum((B_act - B)^2))
     
     if (cambio < tolerancia) {
-      cat("✓ Algoritmo convergió en iteración", i, "\n")
+      cat(" Algoritmo convergió en iteración", i, "\n")
       cat("  Cambio final:", format(cambio, scientific = TRUE), "\n")
       return(B_act)
     }
@@ -156,7 +156,7 @@ descenso_gradiente <- function(X, Y, b, alpha, tolerancia, max_iter, funcion_enl
     }
   }
   
-  cat("⚠️ Aviso: Límite de iteraciones alcanzado (", max_iter, ")\n", sep = "")
+  cat("️ Aviso: Límite de iteraciones alcanzado (", max_iter, ")\n", sep = "")
   cat("  El algoritmo NO convergió completamente\n")
   return(B)
 }
