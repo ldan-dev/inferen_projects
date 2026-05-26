@@ -8,19 +8,19 @@ library(car)
 
 # --- FUNCIÓN DE LECTURA Y PREPROCESAMIENTO GENÉRICO ---
 cargar_y_limpiar <- function(datos, manejo_nas = "eliminar") {
-  """
-  Carga y limpia un dataset:
-  - Elimina duplicados
-  - Maneja valores faltantes
-  - Convierte tipos de datos
-  
-  Args:
-    datos: DataFrame o nombre del dataset
-    manejo_nas: "eliminar" (omit), "mediana" (imputación) o "especifico"
-  
-  Returns:
-    DataFrame limpio
-  """
+  #
+#   Carga y limpia un dataset:
+#   - Elimina duplicados
+#   - Maneja valores faltantes
+#   - Convierte tipos de datos
+#   
+#   Args:
+#     datos: DataFrame o nombre del dataset
+#     manejo_nas: "eliminar" (omit), "mediana" (imputación) o "especifico"
+#   
+#   Returns:
+#     DataFrame limpio
+  #
   
   # Eliminar duplicados
   df <- distinct(datos)
@@ -48,16 +48,16 @@ cargar_y_limpiar <- function(datos, manejo_nas = "eliminar") {
 
 # --- CÁLCULO DE ODDS RATIO ---
 calcular_odds_ratio <- function(modelo, referencia = NULL) {
-  """
-  Calcula Odds Ratios para un modelo logístico
-  
-  Args:
-    modelo: Objeto glm con familia binomial
-    referencia: Categoría de referencia (para multiclase)
-  
-  Returns:
-    DataFrame con coeficientes y OR interpretados
-  """
+  #
+#   Calcula Odds Ratios para un modelo logístico
+#   
+#   Args:
+#     modelo: Objeto glm con familia binomial
+#     referencia: Categoría de referencia (para multiclase)
+#   
+#   Returns:
+#     DataFrame con coeficientes y OR interpretados
+  #
   
   coef_modelo <- coef(modelo)
   se_modelo <- sqrt(diag(vcov(modelo)))
@@ -79,15 +79,15 @@ calcular_odds_ratio <- function(modelo, referencia = NULL) {
 
 # --- DIAGNÓSTICO DE MULTICOLINEALIDAD (VIF) ---
 diagnosticar_multicolinealidad <- function(modelo) {
-  """
-  Calcula VIF para detectar multicolinealidad
-  
-  Args:
-    modelo: Objeto glm o lm
-  
-  Returns:
-    DataFrame con valores VIF y diagnóstico
-  """
+  #
+#   Calcula VIF para detectar multicolinealidad
+#   
+#   Args:
+#     modelo: Objeto glm o lm
+#   
+#   Returns:
+#     DataFrame con valores VIF y diagnóstico
+  #
   
   vif_valores <- car::vif(modelo)
   
@@ -107,15 +107,15 @@ diagnosticar_multicolinealidad <- function(modelo) {
 
 # --- DIAGNÓSTICO DE SOBREDISPERSIÓN (POISSON) ---
 diagnosticar_sobredispersion <- function(modelo) {
-  """
-  Diagnostica sobredispersión en modelos de Poisson
-  
-  Args:
-    modelo: Objeto glm con familia poisson
-  
-  Returns:
-    Lista con estadísticos de diagnóstico
-  """
+  #
+#   Diagnostica sobredispersión en modelos de Poisson
+#   
+#   Args:
+#     modelo: Objeto glm con familia poisson
+#   
+#   Returns:
+#     Lista con estadísticos de diagnóstico
+  #
   
   y <- modelo$y
   media_y <- mean(y)
@@ -149,15 +149,15 @@ diagnosticar_sobredispersion <- function(modelo) {
 
 # --- R² AJUSTADO (LINEAL) ---
 calcular_r2_ajustado <- function(modelo) {
-  """
-  Calcula R² y R² Ajustado para modelos lineales
-  
-  Args:
-    modelo: Objeto lm
-  
-  Returns:
-    DataFrame con métricas de bondad de ajuste
-  """
+  #
+#   Calcula R² y R² Ajustado para modelos lineales
+#   
+#   Args:
+#     modelo: Objeto lm
+#   
+#   Returns:
+#     DataFrame con métricas de bondad de ajuste
+  #
   
   summary_modelo <- summary(modelo)
   
@@ -179,16 +179,16 @@ calcular_r2_ajustado <- function(modelo) {
 
 # --- GENERACIÓN DE TABLA DE INFERENCIA ---
 tabla_inferencia <- function(modelo, tipo_modelo = "lineal") {
-  """
-  Genera tabla de inferencia para cualquier GLM
-  
-  Args:
-    modelo: Objeto del modelo entrenado
-    tipo_modelo: "lineal", "logistica" o "poisson"
-  
-  Returns:
-    DataFrame con coeficientes, SE, t/z, p-valor
-  """
+  #
+#   Genera tabla de inferencia para cualquier GLM
+#   
+#   Args:
+#     modelo: Objeto del modelo entrenado
+#     tipo_modelo: "lineal", "logistica" o "poisson"
+#   
+#   Returns:
+#     DataFrame con coeficientes, SE, t/z, p-valor
+  #
   
   summary_modelo <- summary(modelo)
   
@@ -224,14 +224,14 @@ tabla_inferencia <- function(modelo, tipo_modelo = "lineal") {
 
 # --- EXPORTACIÓN DE RESULTADOS ---
 exportar_resultados <- function(nombre_modelo, tabla_resultados, carpeta = "resultados") {
-  """
-  Exporta tabla de resultados a CSV
-  
-  Args:
-    nombre_modelo: Nombre base del archivo
-    tabla_resultados: DataFrame con los resultados
-    carpeta: Ruta de la carpeta de destino
-  """
+  #
+#   Exporta tabla de resultados a CSV
+#   
+#   Args:
+#     nombre_modelo: Nombre base del archivo
+#     tabla_resultados: DataFrame con los resultados
+#     carpeta: Ruta de la carpeta de destino
+  #
   
   dir.create(carpeta, showWarnings = FALSE)
   nombre_archivo <- paste0(carpeta, "/", nombre_modelo, ".csv")

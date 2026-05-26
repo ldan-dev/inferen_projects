@@ -3,18 +3,27 @@
 # Filosofía: EDA Exhaustivo + Inferencia Estadística Rigurosa
 # ==============================================================================
 
-library(dplyr); library(ggplot2); library(car); library(corrplot)
-library(MASS); library(tidyr); library(caret); library(palmerpenguins)
+library(MASS); library(dplyr); library(ggplot2); library(car); library(corrplot)
+library(tidyr); library(caret); library(palmerpenguins)
 library(mlbench); library(nnet); library(gridExtra)
 
-dir.create("plots", showWarnings = FALSE)
-dir.create("resultados", showWarnings = FALSE)
+# Configuración dinámica de rutas para evitar errores de directorio (Working Directory)
+if (file.exists("functions/utils.R")) {
+  base_dir <- ""
+} else if (file.exists("02_practica/functions/utils.R")) {
+  base_dir <- "02_practica/"
+} else {
+  stop("No se encuentra la carpeta 'functions'. Asegúrate de que el 'Working Directory' sea la carpeta del proyecto.")
+}
+
+dir.create(paste0(base_dir, "plots"), showWarnings = FALSE)
+dir.create(paste0(base_dir, "resultados"), showWarnings = FALSE)
 set.seed(42)
 
-source("functions/optimization.R")
-source("functions/training.R")
-source("functions/utils.R")
-source("functions/eda_rl_rp.R")
+source(paste0(base_dir, "functions/optimization.R"))
+source(paste0(base_dir, "functions/training.R"))
+source(paste0(base_dir, "functions/utils.R"))
+source(paste0(base_dir, "functions/eda_rl_rp.R"))
 
 cat("╔════════════════════════════════════════════════════════════════╗\n")
 cat("║  PRÁCTICA #2: MODELOS LINEALES GENERALIZADOS (GLM)            ║\n")
@@ -59,8 +68,14 @@ eda_exhaustivo <- function(datos, nombre_dataset, var_respuesta) {
   
   # 4. ANÁLISIS MULTIVARIANTE
   cat("► PASO 4: Análisis Multivariante (Correlación + VIF)\n")
-  cor_mat <- cor(datos_limpio %>% select(where(is.numeric)))
-  cat("  Correlaciones máximas:", round(max(cor_mat[upper.tri(cor_mat)]), 3), "\n\n")
+  numeric_vars <- datos_limpio %>% select(where(is.numeric))
+  if(ncol(numeric_vars) > 1) {
+    cor_mat <- cor(numeric_vars)
+    cat("  Correlaciones máximas:", round(max(cor_mat[upper.tri(cor_mat)]), 3), "\n\n")
+  } else {
+    cat("  No hay suficientes variables numéricas para calcular correlaciones.\n\n")
+  }
+  
   
   return(datos_limpio)
 }
@@ -78,8 +93,8 @@ df_lineal <- eda_exhaustivo(trees, "Dataset: trees (Regresión Lineal)", "Volume
 
 # Gráficos EDA
 p1 <- ggplot(df_lineal, aes(x = Volume)) +
-  geom_histogram(aes(y = ..density..), bins = 8, fill = "steelblue", alpha = 0.7) +
-  geom_density(color = "darkblue", size = 1) +
+  geom_histogram(aes(y = after_stat(density)), bins = 8, fill = "steelblue", alpha = 0.7) +
+  geom_density(color = "darkblue", linewidth = 1) +
   labs(title = "Distribución de Volume", x = "Volume (pies³)") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
@@ -91,16 +106,16 @@ p2 <- ggplot(df_lineal, aes(x = Girth, y = Volume)) +
        x = "Circunferencia (in)", y = "Volumen (ft³)") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
-png("plots/01_lineal_histograma.png", width = 800, height = 600, res = 300)
+png(paste0(base_dir, "plots/01_lineal_histograma.png"), width = 800, height = 600, res = 300)
 print(p1)
 dev.off()
 
-png("plots/02_lineal_loess.png", width = 800, height = 600, res = 300)
+png(paste0(base_dir, "plots/02_lineal_loess.png"), width = 800, height = 600, res = 300)
 print(p2)
 dev.off()
 
 # Matriz de correlación
-png("plots/03_lineal_correlacion.png", width = 800, height = 800, res = 300)
+png(paste0(base_dir, "plots/03_lineal_correlacion.png"), width = 800, height = 800, res = 300)
 corrplot(cor(df_lineal), method = "color", addCoef.col = "black", diag = FALSE)
 dev.off()
 
@@ -113,7 +128,7 @@ metricas_1 <- data.frame(
   Metrica = c("R2_Ajustado", "VIF_Girth", "VIF_Height"),
   Valor = c(r2_adj, vif_lineal[1], vif_lineal[2])
 )
-write.csv(metricas_1, "resultados/01_metricas_lineal.csv", row.names = FALSE)
+write.csv(metricas_1, paste0(base_dir, "resultados/01_metricas_lineal.csv"), row.names = FALSE)
 cat("✓ Modelo 1 completado\n\n")
 
 # ==============================================================================
@@ -149,13 +164,13 @@ p4 <- ggplot(df_bin, aes(x = factor(diabetes))) +
   theme_minimal() + theme(plot.title = element_text(face = "bold"))
 
 # Matriz de correlación
-png("plots/04_binaria_correlacion.png", width = 800, height = 800, res = 300)
+png(paste0(base_dir, "plots/04_binaria_correlacion.png"), width = 800, height = 800, res = 300)
 corrplot(cor(df_bin %>% select(-diabetes)), method = "color", 
          addCoef.col = "black", diag = FALSE)
 dev.off()
 
-ggsave("plots/05_binaria_boxplots.png", p3, width = 12, height = 8, dpi = 300)
-ggsave("plots/06_binaria_distribucion.png", p4, width = 6, height = 5, dpi = 300)
+ggsave(paste0(base_dir, "plots/05_binaria_boxplots.png"), p3, width = 12, height = 8, dpi = 300)
+ggsave(paste0(base_dir, "plots/06_binaria_distribucion.png"), p4, width = 6, height = 5, dpi = 300)
 
 # Split 80/20
 idx_train <- createDataPartition(df_bin$diabetes, p = 0.80, list = FALSE)
@@ -178,14 +193,14 @@ or_bin <- data.frame(
   OR = exp(coef(modelo_bin)),
   p_valor = summary(modelo_bin)$coef[, 4]
 )
-write.csv(or_bin, "resultados/02_odds_ratios_binaria.csv", row.names = FALSE)
+write.csv(or_bin, paste0(base_dir, "resultados/02_odds_ratios_binaria.csv"), row.names = FALSE)
 
 metricas_2 <- data.frame(
   Metrica = c("Accuracy", "Sensitivity", "Specificity"),
   Valor = c(conf_bin$overall["Accuracy"], conf_bin$byClass["Sensitivity"],
             conf_bin$byClass["Specificity"])
 )
-write.csv(metricas_2, "resultados/03_metricas_binaria.csv", row.names = FALSE)
+write.csv(metricas_2, paste0(base_dir, "resultados/03_metricas_binaria.csv"), row.names = FALSE)
 cat("✓ Modelo 2 completado\n\n")
 
 # ==============================================================================
@@ -225,13 +240,13 @@ p7 <- ggplot(df_multi, aes(x = species, y = body_mass_g, fill = species)) +
   theme_minimal() + theme(plot.title = element_text(face = "bold"), legend.position = "none")
 
 # Matriz de correlación
-png("plots/07_multi_correlacion.png", width = 800, height = 800, res = 300)
+png(paste0(base_dir, "plots/07_multi_correlacion.png"), width = 800, height = 800, res = 300)
 corrplot(cor(df_multi[, -1]), method = "color", addCoef.col = "black", diag = FALSE)
 dev.off()
 
-ggsave("plots/08_multi_distribucion.png", p5, width = 6, height = 5, dpi = 300)
-ggsave("plots/09_multi_scatter.png", p6, width = 8, height = 6, dpi = 300)
-ggsave("plots/10_multi_boxplots.png", p7, width = 6, height = 5, dpi = 300)
+ggsave(paste0(base_dir, "plots/08_multi_distribucion.png"), p5, width = 6, height = 5, dpi = 300)
+ggsave(paste0(base_dir, "plots/09_multi_scatter.png"), p6, width = 8, height = 6, dpi = 300)
+ggsave(paste0(base_dir, "plots/10_multi_boxplots.png"), p7, width = 6, height = 5, dpi = 300)
 
 # Split 80/20
 idx_train_m <- createDataPartition(df_multi$species, p = 0.80, list = FALSE)
@@ -251,7 +266,7 @@ metricas_3 <- data.frame(
   Specificity = conf_multi$byClass[, 2],
   Precision = conf_multi$byClass[, 5]
 )
-write.csv(metricas_3, "resultados/04_metricas_multiclase.csv", row.names = FALSE)
+write.csv(metricas_3, paste0(base_dir, "resultados/04_metricas_multiclase.csv"), row.names = FALSE)
 cat("✓ Modelo 3 completado\n\n")
 
 # ==============================================================================
@@ -271,8 +286,8 @@ df_poisson <- eda_exhaustivo(df_poisson, "Dataset: quine (Regresión Poisson)", 
 # Histograma de conteos
 p8 <- ggplot(df_poisson, aes(x = Days)) +
   geom_histogram(bins = 20, fill = "steelblue", alpha = 0.7, color = "black") +
-  geom_vline(aes(xintercept = mean(Days)), color = "red", linetype = "dashed", size = 1) +
-  geom_vline(aes(xintercept = var(Days)), color = "blue", linetype = "dashed", size = 1) +
+  geom_vline(aes(xintercept = mean(Days)), color = "red", linetype = "dashed", linewidth = 1) +
+  geom_vline(aes(xintercept = var(Days)), color = "blue", linetype = "dashed", linewidth = 1) +
   labs(title = "Distribución de Days (Conteos)",
        x = "Días de Ausencia", y = "Frecuencia",
        subtitle = "Rojo = Media | Azul = Varianza") +
@@ -284,8 +299,8 @@ p9 <- ggplot(df_poisson, aes(x = Age, y = Days, fill = Age)) +
   labs(title = "Distribución de Days por Edad", x = "Edad", y = "Días") +
   theme_minimal() + theme(plot.title = element_text(face = "bold"), legend.position = "none")
 
-ggsave("plots/11_poisson_histogram.png", p8, width = 8, height = 6, dpi = 300)
-ggsave("plots/12_poisson_boxplots.png", p9, width = 8, height = 6, dpi = 300)
+ggsave(paste0(base_dir, "plots/11_poisson_histogram.png"), p8, width = 8, height = 6, dpi = 300)
+ggsave(paste0(base_dir, "plots/12_poisson_boxplots.png"), p9, width = 8, height = 6, dpi = 300)
 
 # Modelo Poisson
 modelo_poisson <- glm(Days ~ Eth + Sex + Age + Lrn, data = df_poisson,
@@ -302,7 +317,7 @@ diag_poisson <- data.frame(
   Metrica = c("Media", "Varianza", "Ratio_Var_Media", "Deviance", "DF_Residual", "Dispersion_Stat"),
   Valor = c(media_days, var_days, var_days/media_days, deviance_poisson, df_poisson_model, dispersion_stat)
 )
-write.csv(diag_poisson, "resultados/05_diagnostico_poisson.csv", row.names = FALSE)
+write.csv(diag_poisson, paste0(base_dir, "resultados/05_diagnostico_poisson.csv"), row.names = FALSE)
 
 cat("  Media =", round(media_days, 2), "| Varianza =", round(var_days, 2), "\n")
 cat("  Ratio Var/Media =", round(var_days/media_days, 2), 
@@ -322,3 +337,4 @@ cat("║  Métricas exportadas: 5 CSV en resultados/                   ║\n")
 cat("║  Modelos GLM implementados: 4/4                              ║\n")
 cat("║  Metodología EDA aplicada: Exhaustiva (Pasos 1-5)           ║\n")
 cat("╚════════════════════════════════════════════════════════════════╝\n")
+
