@@ -18,7 +18,6 @@ cat("\n--- Estructura y Resumen Estadístico (Lineal) ---\n")
 str(df_lineal)
 summary(df_lineal)
 
-# Lógica estricta de NAs
 porcentaje_nas_lin <- colMeans(is.na(df_lineal))
 col_drop_lin <- names(porcentaje_nas_lin[porcentaje_nas_lin > 0.60])
 
@@ -40,9 +39,12 @@ p1 <- ggplot(df_lineal, aes(x = Volume)) +
   theme_minimal() +
   labs(title = "Distribución del Volumen (trees)", x = "Volumen", y = "Densidad")
 
+
 df_lineal_long <- pivot_longer(df_lineal, cols = everything(), names_to = "Variable", values_to = "Valor")
+
 p2 <- ggplot(df_lineal_long, aes(x = Variable, y = Valor, fill = Variable)) +
   geom_boxplot(outlier.color = "red", outlier.shape = 16, outlier.size = 3) +
+  facet_wrap(~Variable, scales = "free") +
   theme_minimal() +
   labs(title = "Detección de Outliers (IQR) - trees", y = "Valor")
 
@@ -60,7 +62,6 @@ modelo_dummy_lin <- lm(Volume ~ Girth + Height, data = df_lineal)
 vif_valores <- vif(modelo_dummy_lin)
 
 # --- PASO 5: Exportación Automatizada de Resultados ---
-# Asegúrate de tener creadas las carpetas "plots" y "resultados" en tu R Project
 ggsave("plots/trees_01_volume_density.png", plot = p1, width = 7, height = 5, dpi = 300)
 ggsave("plots/trees_02_outliers_boxplots.png", plot = p2, width = 7, height = 5, dpi = 300)
 ggsave("plots/trees_04_linearity_loess.png", plot = p3, width = 7, height = 5, dpi = 300)
@@ -122,7 +123,7 @@ p6 <- ggplot(df_poisson, aes(x = Eth, y = Days, fill = Sex)) +
   theme_minimal() +
   labs(title = "Interacción Multivariante: Etnia, Sexo, Aprendizaje y Ausencias")
 
-# --- PASO 5: Diagnóstico Estadístico de Sobredispersión y Exportación ---
+# --- PASO 5: Diagnóstico Estadí0stico de Sobredispersión y Exportación ---
 media_ausencias <- mean(df_poisson$Days)
 varianza_ausencias <- var(df_poisson$Days)
 
