@@ -1,14 +1,11 @@
 #!/usr/bin/env Rscript
-# ==============================================================================
 # SCRIPT DE VERIFICACIÓN - Práctica #2
 # Valida que todos los componentes estén en lugar y funcionen correctamente
-# ==============================================================================
 
 cat("\n+----------------------------------------------------------------+\n")
 cat("|  VERIFICACIÓN DE INTEGRIDAD - Práctica #2                     |\n")
 cat("+----------------------------------------------------------------+\n\n")
 
-# --- 1. VERIFICAR DIRECTORIOS ---
 cat(" VERIFICANDO DIRECTORIOS...\n")
 
 directorios_requeridos <- c("functions", "plots", "resultados", "data")
@@ -22,7 +19,6 @@ for (dir_name in directorios_requeridos) {
   }
 }
 
-# --- 2. VERIFICAR ARCHIVOS R ---
 cat("\n VERIFICANDO ARCHIVOS R...\n")
 
 archivos_r <- c(
@@ -42,7 +38,6 @@ for (archivo in archivos_r) {
   }
 }
 
-# --- 3. VERIFICAR LIBRERÍAS REQUERIDAS ---
 cat("\n VERIFICANDO LIBRERÍAS...\n")
 
 librerias_requeridas <- c(
@@ -68,7 +63,6 @@ if (length(librerias_faltantes) > 0) {
       "))\n")
 }
 
-# --- 4. VERIFICAR FUNCIONES CRÍTICAS ---
 cat("\n VERIFICANDO FUNCIONES DEFINIDAS...\n")
 
 source("functions/optimization.R", verbose = FALSE)
@@ -101,7 +95,6 @@ for (func in funciones_requeridas) {
 cat("\n  Funciones encontradas:", funciones_encontradas, "/", 
     length(funciones_requeridas), "\n")
 
-# --- 5. RESUMEN FINAL ---
 cat("\n+----------------------------------------------------------------+\n")
 cat("|  RESUMEN DE VERIFICACIÓN                                       |\n")
 cat("+----------------------------------------------------------------+\n\n")

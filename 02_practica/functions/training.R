@@ -1,8 +1,3 @@
-# ==============================================================================
-# training.R: Funciones de Entrenamiento de Modelos GLM
-# ==============================================================================
-
-# --- ENTRENAMIENTO DE REGRESIÓN LINEAL ---
 entrenar_lineal <- function(datos, formula, ...) {
   #
 #   Ajusta un modelo de regresión lineal (OLS)
@@ -19,7 +14,6 @@ entrenar_lineal <- function(datos, formula, ...) {
   return(modelo)
 }
 
-# --- ENTRENAMIENTO DE REGRESIÓN LOGÍSTICA BINARIA ---
 entrenar_logistica_binaria <- function(datos, formula, ...) {
   #
 #   Ajusta un modelo de regresión logística binaria
@@ -36,7 +30,6 @@ entrenar_logistica_binaria <- function(datos, formula, ...) {
   return(modelo)
 }
 
-# --- ENTRENAMIENTO DE REGRESIÓN LOGÍSTICA MULTICLASE ---
 entrenar_logistica_multiclase <- function(datos, formula, ...) {
   #
 #   Ajusta un modelo de regresión logística multinomial
@@ -54,7 +47,6 @@ entrenar_logistica_multiclase <- function(datos, formula, ...) {
   return(modelo)
 }
 
-# --- ENTRENAMIENTO DE REGRESIÓN DE POISSON ---
 entrenar_poisson <- function(datos, formula, ...) {
   #
 #   Ajusta un modelo de regresión de Poisson
@@ -71,7 +63,6 @@ entrenar_poisson <- function(datos, formula, ...) {
   return(modelo)
 }
 
-# --- FUNCIÓN GENÉRICA DE ENTRENAMIENTO ---
 entrenar <- function(tipo_modelo, datos, formula, ...) {
   #
 #   Función genérica que entrena diferentes tipos de modelos GLM

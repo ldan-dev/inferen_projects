@@ -5,10 +5,6 @@ library(corrplot)
 library(MASS)
 library(tidyr)
 
-# CASO 1: REGRESIÓN LINEAL (Dataset: trees)
-# Variable Respuesta: Volume | Predictoras: Girth, Height
-
-# --- PASO 1: Ingesta, Limpieza y Descriptivos ---
 data(trees)
 df_lineal <- distinct(trees) 
 
@@ -30,7 +26,6 @@ if(any(porcentaje_nas_lin > 0 & porcentaje_nas_lin <= 0.05)) {
     mutate(across(where(is.numeric), ~ifelse(is.na(.), median(., na.rm = TRUE), .)))
 }
 
-# --- PASO 2 y 3: Análisis Univariante y Boxplots ---
 p1 <- ggplot(df_lineal, aes(x = Volume)) +
   geom_histogram(aes(y = after_stat(density)), bins = 10, fill = "steelblue", color = "black", alpha = 0.7) +
   geom_density(color = "red", linewidth = 1) +
@@ -46,7 +41,6 @@ p2 <- ggplot(df_lineal_long, aes(x = Variable, y = Valor, fill = Variable)) +
 
 p2
 
-# --- PASO 4: Análisis Multivariante ---
 cor_matrix_lineal <- cor(df_lineal, method = "pearson")
 
 p3 <- ggplot(df_lineal, aes(x = Girth, y = Volume)) +
@@ -59,7 +53,6 @@ p3 <- ggplot(df_lineal, aes(x = Girth, y = Volume)) +
 modelo_dummy_lin <- lm(Volume ~ Girth + Height, data = df_lineal)
 vif_valores <- vif(modelo_dummy_lin)
 
-# --- PASO 5: Exportación Automatizada de Resultados ---
 # Asegúrate de tener creadas las carpetas "plots" y "resultados" en tu R Project
 ggsave("plots/trees_01_volume_density.png", plot = p1, width = 7, height = 5, dpi = 300)
 ggsave("plots/trees_02_outliers_boxplots_.png", plot = p2, width = 7, height = 5, dpi = 300)
@@ -77,12 +70,6 @@ resumen_lineal <- data.frame(
 write.csv(resumen_lineal, "resultados/metricas_diagnostico_lineal.csv", row.names = FALSE)
 
 
-# ==============================================================================
-# CASO 2: REGRESIÓN DE POISSON (Dataset: quine)
-# Variable Respuesta: Days (Conteo) | Predictoras: Eth, Sex, Age, Lrn
-# ==============================================================================
-
-# --- PASO 1: Ingesta, Limpieza y Descriptivos ---
 data(quine)
 df_poisson <- distinct(quine)
 
@@ -104,7 +91,6 @@ if(any(porcentaje_nas_poi > 0 & porcentaje_nas_poi <= 0.05)) {
     mutate(across(where(is.numeric), ~ifelse(is.na(.), median(., na.rm = TRUE), .)))
 }
 
-# --- PASO 2 y 3: Análisis Univariante y Atípicos ---
 p4 <- ggplot(df_poisson, aes(x = Days)) +
   geom_histogram(binwidth = 2, fill = "darkgreen", color = "black", alpha = 0.7) +
   theme_minimal() +
@@ -115,14 +101,12 @@ p5 <- ggplot(df_poisson, aes(x = Age, y = Days, fill = Age)) +
   theme_minimal() +
   labs(title = "Ausencias por Grupo de Edad (Detección de Atípicos)")
 
-# --- PASO 4: Análisis Multivariante ---
 p6 <- ggplot(df_poisson, aes(x = Eth, y = Days, fill = Sex)) +
   geom_boxplot() +
   facet_wrap(~Lrn) +
   theme_minimal() +
   labs(title = "Interacción Multivariante: Etnia, Sexo, Aprendizaje y Ausencias")
 
-# --- PASO 5: Diagnóstico Estadístico de Sobredispersión y Exportación ---
 media_ausencias <- mean(df_poisson$Days)
 varianza_ausencias <- var(df_poisson$Days)
 

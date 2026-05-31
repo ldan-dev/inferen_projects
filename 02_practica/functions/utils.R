@@ -1,12 +1,7 @@
-# ==============================================================================
-# utils.R: Funciones Utilitarias de Lectura e Inferencia
-# ==============================================================================
-
 library(dplyr)
 library(ggplot2)
 library(car)
 
-# --- FUNCIÓN DE LECTURA Y PREPROCESAMIENTO GENÉRICO ---
 cargar_y_limpiar <- function(datos, manejo_nas = "eliminar") {
   #
 #   Carga y limpia un dataset:
@@ -46,7 +41,6 @@ cargar_y_limpiar <- function(datos, manejo_nas = "eliminar") {
   return(df)
 }
 
-# --- CÁLCULO DE ODDS RATIO ---
 calcular_odds_ratio <- function(modelo, referencia = NULL) {
   #
 #   Calcula Odds Ratios para un modelo logístico
@@ -77,7 +71,6 @@ calcular_odds_ratio <- function(modelo, referencia = NULL) {
   return(odds_ratios)
 }
 
-# --- DIAGNÓSTICO DE MULTICOLINEALIDAD (VIF) ---
 diagnosticar_multicolinealidad <- function(modelo) {
   #
 #   Calcula VIF para detectar multicolinealidad
@@ -105,7 +98,6 @@ diagnosticar_multicolinealidad <- function(modelo) {
   return(diagnostico)
 }
 
-# --- DIAGNÓSTICO DE SOBREDISPERSIÓN (POISSON) ---
 diagnosticar_sobredispersion <- function(modelo) {
   #
 #   Diagnostica sobredispersión en modelos de Poisson
@@ -147,7 +139,6 @@ diagnosticar_sobredispersion <- function(modelo) {
   return(resultado)
 }
 
-# --- R AJUSTADO (LINEAL) ---
 calcular_r2_ajustado <- function(modelo) {
   #
 #   Calcula R y R Ajustado para modelos lineales
@@ -177,7 +168,6 @@ calcular_r2_ajustado <- function(modelo) {
   return(metricas)
 }
 
-# --- GENERACIÓN DE TABLA DE INFERENCIA ---
 tabla_inferencia <- function(modelo, tipo_modelo = "lineal") {
   #
 #   Genera tabla de inferencia para cualquier GLM
@@ -222,7 +212,6 @@ tabla_inferencia <- function(modelo, tipo_modelo = "lineal") {
   return(tabla)
 }
 
-# --- EXPORTACIÓN DE RESULTADOS ---
 exportar_resultados <- function(nombre_modelo, tabla_resultados, carpeta = "resultados") {
   #
 #   Exporta tabla de resultados a CSV

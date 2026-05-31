@@ -1,12 +1,3 @@
-# ==============================================================================
-# optimization.R: Funciones de Optimización y Descenso de Gradiente
-# ==============================================================================
-
-# ==============================================================================
-# FUNCIONES DE ENLACE (LINK FUNCTIONS)
-# ==============================================================================
-
-# --- FUNCIÓN DE ENLACE: IDENTIDAD ---
 enlace_identidad <- function(X, B) {
   #
 #   Función de enlace identidad: g() = 
@@ -23,7 +14,6 @@ enlace_identidad <- function(X, B) {
   return(as.numeric(eta))
 }
 
-# --- FUNCIÓN DE ENLACE: LOGIT ---
 enlace_logit <- function(X, B) {
   #
 #   Función de enlace logit: g() = log( / (1-))
@@ -42,7 +32,6 @@ enlace_logit <- function(X, B) {
   return(mu)
 }
 
-# --- FUNCIÓN DE ENLACE: LOG ---
 enlace_log <- function(X, B) {
   #
 #   Función de enlace log: g() = log()
@@ -60,10 +49,6 @@ enlace_log <- function(X, B) {
   mu <- exp(as.numeric(eta))
   return(mu)
 }
-
-# ==============================================================================
-# FUNCIÓN DE GRADIENTE
-# ==============================================================================
 
 gradiente <- function(X, Y, P) {
   #
@@ -160,10 +145,6 @@ descenso_gradiente <- function(X, Y, b, alpha, tolerancia, max_iter, funcion_enl
   cat("  El algoritmo NO convergió completamente\n")
   return(B)
 }
-
-# ==============================================================================
-# PREDICCIÓN CON DESCENSO DE GRADIENTE
-# ==============================================================================
 
 predecir_glm <- function(X_new, B_optimo, tipo_enlace = "logit") {
   #
