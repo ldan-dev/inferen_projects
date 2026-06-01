@@ -1,3 +1,27 @@
+El eBook de Don Quijote, de Miguel de Cervantes Saavedra, del Proyecto Gutenberg
+
+Este eBook es de uso gratuito para cualquier persona en Estados Unidos y
+en la mayor parte del mundo, y prácticamente sin restricciones.
+Puede copiarlo, regalarlo o reutilizarlo bajo los términos de la Licencia del Proyecto Gutenberg incluida con este eBook o disponible en línea en
+www.gutenberg.org. Si no reside en Estados Unidos,
+deberá consultar las leyes del país donde se encuentre antes de
+utilizar este eBook.
+
+Título: Don Quijote
+
+Autor: Miguel de Cervantes Saavedra
+
+Fecha de publicación: diciembre de 1999 [Libro electrónico n.° 2000]
+[Última actualización: 2 de enero de 2020]
+
+Idioma: español
+
+Codificación de caracteres: UTF-8
+
+Producido por: un voluntario anónimo del Proyecto Gutenberg y Joaquín Cuenca Abela
+
+*** COMIENZA EL LIBRO ELECTRÓNICO DON QUIJOTE DEL PROYECTO GUTENBERG ***
+
 El ingenioso hidalgo don Quijote de la Mancha
 
 
@@ -37669,3 +37693,178 @@ historias de los libros de caballerías, que, por las de mi verdadero don
 Quijote, van ya tropezando, y han de caer del todo, sin duda alguna. Vale.
 
 Fin
+
+*** FIN DEL LIBRO ELECTRÓNICO DEL PROYECTO GUTENBERG: DON QUIJOTE ***
+
+***** Este archivo debe llamarse 2000-0.txt o 2000-0.zip *****
+Este y todos los archivos asociados en diversos formatos se encuentran en:
+
+https://www.gutenberg.org/2/0/0/2000/
+
+Las ediciones actualizadas reemplazarán a la anterior; las ediciones antiguas
+cambiarán de nombre.
+
+Al crear las obras a partir de ediciones impresas no protegidas por la ley de derechos de autor de EE. UU.,
+nadie posee los derechos de autor en Estados Unidos sobre estas obras,
+por lo que la Fundación (¡y usted!) puede copiarlas y distribuirlas en Estados Unidos sin permiso y sin pagar regalías.
+Se aplican reglas especiales, establecidas en la sección de Términos de uso generales de esta licencia, para la copia y distribución de las obras electrónicas del Proyecto
+Gutenberg™ con el fin de proteger el concepto y la marca registrada del Proyecto Gutenberg™. Project Gutenberg es una marca registrada y no puede utilizarse si se cobra por los libros electrónicos, a menos que se obtenga un permiso específico. Si no se cobra por las copias de este libro electrónico, cumplir con las normas es muy sencillo. Se puede utilizar este libro electrónico para casi cualquier propósito, como la creación de obras derivadas, informes, presentaciones e investigaciones. Se pueden modificar, imprimir y distribuir; prácticamente se puede hacer cualquier cosa en Estados Unidos con libros electrónicos que no estén protegidos por la ley de derechos de autor estadounidense. La redistribución está sujeta a la licencia de marca registrada, especialmente la redistribución comercial.
+
+INICIO: LICENCIA COMPLETA
+
+LICENCIA COMPLETA DEL PROYECTO GUTENBERG
+LEA ESTO ANTES DE DISTRIBUIR O UTILIZAR ESTA OBRA
+
+Para proteger la misión del Proyecto Gutenberg™ de promover la libre
+distribución de obras electrónicas, al utilizar o distribuir esta obra
+(o cualquier otra obra asociada de alguna manera con la frase «Proyecto
+Gutenberg»), usted acepta cumplir con todos los términos de la Licencia Completa del Proyecto Gutenberg™ disponible con este archivo o en línea en
+www.gutenberg.org/license.
+
+Sección 1. Condiciones generales de uso y redistribución de las obras electrónicas del Proyecto Gutenberg™
+
+1.A. Al leer o utilizar cualquier parte de esta obra electrónica del Proyecto Gutenberg™, usted declara haber leído, comprendido y aceptado todos los términos de esta licencia y acuerdo de propiedad intelectual (marca registrada/derechos de autor). Si no acepta cumplir con todos los términos de este acuerdo, deberá dejar de usarla y devolver o destruir todas las copias de las obras electrónicas del Proyecto Gutenberg™ que obren en su poder. Si pagó una tarifa para obtener una copia o acceso a una obra electrónica del Proyecto Gutenberg™ y no acepta estar sujeto a los términos de este acuerdo, podrá obtener un reembolso de la persona o entidad a quien pagó la tarifa, según lo establecido en el párrafo 1.E.8.
+
+1.B. «Proyecto Gutenberg» es una marca registrada. Solo podrá utilizarse en una obra electrónica o asociarse de cualquier forma con ella por personas que acepten los términos de este acuerdo. Existen algunas acciones que puede realizar con la mayoría de las obras electrónicas del Proyecto Gutenberg™ incluso sin cumplir con la totalidad de este acuerdo. Véase el párrafo 1.C a continuación. Hay muchas acciones que puede realizar con las obras electrónicas del Proyecto Gutenberg™ si cumple con los términos de este acuerdo y contribuye a preservar el acceso gratuito futuro a dichas obras. Véase el párrafo 1.E a continuación.
+
+1.C. La Fundación del Archivo Literario del Proyecto Gutenberg («la Fundación» o PGLAF) posee los derechos de autor de la compilación de la colección de obras electrónicas del Proyecto Gutenberg™. Casi todas las obras individuales de la colección son de dominio público en los Estados Unidos. Si una obra individual no está protegida por la ley de derechos de autor en los Estados Unidos y usted reside en dicho país, no reclamamos el derecho a impedirle copiar, distribuir, representar, exhibir o crear obras derivadas basadas en la obra, siempre y cuando se eliminen todas las referencias al Proyecto Gutenberg. Por supuesto, esperamos que apoye la misión del Proyecto Gutenberg™ de promover el acceso libre a las obras electrónicas compartiendo libremente las obras del Proyecto Gutenberg™, cumpliendo con los términos de este acuerdo para mantener el nombre del Proyecto Gutenberg™ asociado a la obra. Puede cumplir fácilmente con los términos de este acuerdo manteniendo la obra en el mismo formato, con su licencia completa del Proyecto Gutenberg™ adjunta, cuando la comparta gratuitamente con otros.
+
+1.D. Las leyes de derechos de autor del lugar donde reside también rigen lo que puede hacer con esta obra. Las leyes de derechos de autor en la mayoría de los países están en constante cambio. Si se encuentra fuera de los Estados Unidos,
+consulte las leyes de su país, además de los términos de este
+acuerdo, antes de descargar, copiar, mostrar, ejecutar,
+distribuir o crear obras derivadas basadas en esta obra o cualquier otra obra del Proyecto Gutenberg™. La Fundación no se responsabiliza del estado de los derechos de autor de ninguna obra en ningún
+país fuera de los Estados Unidos.
+
+1.E. A menos que haya eliminado todas las referencias al Proyecto Gutenberg:
+
+1.E.1. La siguiente frase, con enlaces activos u otro acceso inmediato a la Licencia completa del Proyecto Gutenberg™, debe aparecer de forma destacada siempre que se acceda, visualice, ejecute, vea, copie o distribuya cualquier copia de una obra del Proyecto Gutenberg™ (cualquier obra en la que aparezca la frase «Proyecto Gutenberg» o con la que esté asociada):
+
+Este libro electrónico es para uso de cualquier persona en cualquier lugar de los Estados Unidos y la mayor parte del mundo, sin costo alguno y prácticamente sin restricciones.
+Puede copiarlo, regalarlo o reutilizarlo bajo los términos de la Licencia del Proyecto Gutenberg incluida con este libro electrónico o en línea en www.gutenberg.org. Si no se encuentra en los Estados Unidos, deberá consultar las leyes del país donde reside antes de usar este libro electrónico.
+
+1.E.2. Si una obra electrónica individual del Proyecto Gutenberg™ se deriva de textos no protegidos por la ley de derechos de autor de EE. UU. (no contiene un aviso que indique que se publica con el permiso del titular de los derechos de autor), la obra puede copiarse y distribuirse a cualquier persona en los Estados Unidos sin pagar ninguna tarifa ni cargo. Si redistribuye o proporciona acceso a una obra que incluye la frase "Proyecto
+Gutenberg" o aparece en ella, debe cumplir con los requisitos de los párrafos 1.E.1 a 1.E.7 u obtener el permiso para el uso de la obra y la marca registrada del Proyecto Gutenberg™ según lo establecido en los párrafos 1.E.8 o 1.E.9.
+
+1.E.3. Si una obra electrónica individual del Proyecto Gutenberg™ se publica con el permiso del titular de los derechos de autor, su uso y distribución deben cumplir con los párrafos 1.E.1 a 1.E.7 y con cualquier otro término adicional impuesto por el titular de los derechos de autor. Los términos adicionales
+se vincularán a la Licencia del Proyecto Gutenberg™ para todas las obras
+publicadas con el permiso del titular de los derechos de autor, que se encuentra al
+inicio de esta obra.
+
+1.E.4. No desvincule, separe ni elimine los términos completos de la Licencia del Proyecto Gutenberg™ de esta obra, ni de ningún archivo que contenga parte de ella, ni de ninguna otra obra asociada al Proyecto Gutenberg™.
+
+1.E.5. No copie, muestre, ejecute, distribuya ni redistribuya esta obra electrónica, ni ninguna parte de ella, sin mostrar de forma destacada la frase del párrafo 1.E.1 con enlaces activos o acceso inmediato a los términos completos de la Licencia del Proyecto Gutenberg™.
+
+1.E.6. Puede convertir y distribuir esta obra en cualquier formato binario, comprimido, con formato, público o privado, incluyendo cualquier formato de procesamiento de texto o hipertexto. Sin embargo, si proporciona acceso o distribuye copias de una obra del Proyecto Gutenberg™ en un formato distinto a «Plain Vanilla ASCII» u otro formato utilizado en la versión oficial publicada en el sitio web oficial del Proyecto Gutenberg™ (www.gutenberg.org), deberá, sin coste adicional para el usuario, proporcionar una copia, un medio para exportarla o un medio para obtenerla, previa solicitud, de la obra en su formato original «Plain
+Vanilla ASCII» u otro formato. Cualquier formato alternativo deberá incluir la licencia completa del Proyecto Gutenberg™, tal como se especifica en el párrafo 1.E.1.
+
+1.E.7. No cobre por el acceso, la visualización, la exhibición, la ejecución, la copia o la distribución de ninguna obra del Proyecto Gutenberg™, a menos que cumpla con los párrafos 1.E.8 o 1.E.9.
+
+1.E.8. Podrá cobrar una tarifa razonable por copias, acceso o distribución de las obras electrónicas del Proyecto Gutenberg™, siempre que:
+
+* Pague una regalía del 20 % de los beneficios brutos derivados del uso de las obras del Proyecto Gutenberg™, calculada según el método que ya utiliza para calcular sus impuestos. Esta regalía se adeuda al titular de la marca registrada del Proyecto Gutenberg™, quien se ha comprometido a donar las regalías correspondientes a la Fundación del Archivo Literario del Proyecto Gutenberg.
+
+Los pagos de regalías deberán efectuarse dentro de los 60 días siguientes a la fecha en que usted presente (o esté legalmente obligado a presentar) sus declaraciones de impuestos periódicas.
+
+Los pagos de regalías deberán estar claramente identificados como tales y enviarse a la Fundación del Archivo Literario del Proyecto Gutenberg a la dirección especificada en la Sección 4, «Información sobre donaciones a la Fundación del Archivo Literario del Proyecto Gutenberg».
+
+
+* Usted reembolsará íntegramente el dinero pagado por un usuario que le notifique
+por escrito (o por correo electrónico) dentro de los 30 días posteriores a la recepción que no acepta los términos de la Licencia completa del Proyecto Gutenberg™.
+
+Deberá exigir a dicho usuario que devuelva o destruya todas las copias de las obras que posea en soporte físico y que cese todo uso y acceso a otras copias de las obras del Proyecto Gutenberg™.
+
+
+* De conformidad con el párrafo 1.F.3, usted reembolsará íntegramente el dinero pagado por una obra o una copia de reemplazo si se descubre un defecto en la obra electrónica y se le notifica dentro de los 90 días posteriores a la recepción de la misma.
+
+* Usted cumplirá con todos los demás términos de este acuerdo para la distribución gratuita de las obras del Proyecto Gutenberg™.
+
+
+1.E.9. Si desea cobrar una tarifa o distribuir una obra electrónica o un grupo de obras del Proyecto Gutenberg™ en términos distintos a los establecidos en este acuerdo, deberá obtener autorización por escrito tanto de la Fundación del Archivo Literario del Proyecto Gutenberg como de Project Gutenberg Trademark LLC, propietaria de la marca registrada Project Gutenberg™. Póngase en contacto con la Fundación según se indica en la Sección 3 a continuación.
+
+1.F.
+
+1.F.1. Los voluntarios y empleados del Proyecto Gutenberg dedican un considerable esfuerzo a identificar, investigar los derechos de autor, transcribir y corregir obras no protegidas por la ley de derechos de autor de EE. UU. al crear la colección del Proyecto Gutenberg™. A pesar de estos esfuerzos, las obras electrónicas del Proyecto Gutenberg™ y el soporte en el que se almacenan pueden contener "defectos", tales como, entre otros, datos incompletos, inexactos o corruptos, errores de transcripción, infracción de derechos de autor u otros derechos de propiedad intelectual, un disco u otro soporte defectuoso o dañado, un virus informático o códigos informáticos que dañen o no puedan ser leídos por su equipo.
+
+1.F.2. GARANTÍA LIMITADA, EXENCIÓN DE RESPONSABILIDAD POR DAÑOS - Salvo el "Derecho de reemplazo o reembolso" descrito en el párrafo 1.F.3, la Fundación Archivo Literario del Proyecto Gutenberg, propietaria de la marca registrada del Proyecto Gutenberg™, y cualquier otra parte que distribuya una obra electrónica del Proyecto Gutenberg™ en virtud del presente acuerdo, se eximen de toda responsabilidad ante usted por daños, costos y gastos, incluidos los honorarios legales. USTED ACEPTA QUE NO TIENE RECURSOS POR NEGLIGENCIA, RESPONSABILIDAD OBJETIVA, INCUMPLIMIENTO DE GARANTÍA O INCUMPLIMIENTO DE CONTRATO, EXCEPTO LOS ESTABLECIDOS EN EL PÁRRAFO 1.F.3. USTED ACEPTA QUE LA FUNDACIÓN, EL PROPIETARIO DE LA MARCA Y CUALQUIER DISTRIBUIDOR BAJO ESTE ACUERDO NO SERÁN RESPONSABLES ANTE USTED POR DAÑOS REALES, DIRECTOS, INDIRECTOS, CONSECUENTES, PUNITIVOS O INCIDENTALES, INCLUSO SI USTED NOTIFICA LA POSIBILIDAD DE DICHOS DAÑOS.
+
+1.F.3. DERECHO LIMITADO DE REEMPLAZO O REEMBOLSO - Si descubre un defecto en esta obra electrónica dentro de los 90 días posteriores a su recepción, puede recibir un reembolso del dinero (si lo hubiere) que pagó por ella enviando una explicación por escrito a la persona que le entregó la obra. Si recibió la obra en un soporte físico, debe devolverlo junto con su explicación por escrito. La persona o entidad que le proporcionó la obra defectuosa puede optar por proporcionarle una copia de reemplazo en lugar de un reembolso. Si recibió la obra electrónicamente, la persona o entidad que se la proporcionó puede optar por darle una segunda oportunidad para recibirla electrónicamente en lugar de un reembolso. Si la segunda copia también es defectuosa, puede exigir un reembolso por escrito sin más oportunidades para solucionar el problema.
+
+1.F.4. Salvo por el derecho limitado de reemplazo o reembolso establecido en el párrafo 1.F.3, este trabajo se le proporciona «TAL CUAL», SIN NINGUNA OTRA GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUYENDO, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD O IDONEIDAD PARA UN FIN PARTICULAR.
+
+1.F.5. Algunos estados no permiten la exclusión de ciertas garantías implícitas ni la exclusión o limitación de ciertos tipos de daños. Si alguna cláusula de exención de responsabilidad o limitación establecida en este acuerdo infringe la ley del estado aplicable, el acuerdo se interpretará de manera que establezca la máxima exclusión de responsabilidad o limitación permitida por la ley estatal aplicable. La invalidez o inaplicabilidad de cualquier disposición de este acuerdo no invalidará las demás disposiciones.
+
+1.F.6. INDEMNIZACIÓN - Usted acepta indemnizar y eximir de responsabilidad a la Fundación, al
+titular de la marca registrada, a cualquier agente o empleado de la Fundación, a cualquier persona
+que proporcione copias de las obras electrónicas del Proyecto Gutenberg™ de conformidad con este acuerdo, y a cualquier voluntario asociado con la
+producción, promoción y distribución de las obras electrónicas del Proyecto Gutenberg™,
+de toda responsabilidad, costos y gastos,
+incluidos los honorarios legales, que surjan directa o indirectamente de cualquiera de las siguientes acciones que usted realice o provoque: (a) la distribución de esta
+o cualquier obra del Proyecto Gutenberg™, (b) la alteración, modificación,
+adición o eliminación de cualquier obra del Proyecto Gutenberg™, y (c) cualquier
+defecto que usted cause.
+
+Sección 2. Información sobre la misión del Proyecto Gutenberg™
+
+El Proyecto Gutenberg™ es sinónimo de la distribución gratuita de
+obras electrónicas en formatos compatibles con la más amplia variedad de
+ordenadores, incluyendo ordenadores obsoletos, antiguos, de mediana edad y nuevos.
+Existe gracias al esfuerzo de cientos de voluntarios y a las donaciones
+de personas de todos los ámbitos de la vida.
+
+Los voluntarios y el apoyo financiero para brindarles la
+asistencia que necesitan son fundamentales para alcanzar los
+objetivos del Proyecto Gutenberg™ y garantizar que su colección
+permanezca disponible gratuitamente para las generaciones venideras. En 2001, se creó la Fundación Archivo Literario del Proyecto Gutenberg™ para asegurar
+un futuro permanente para el Proyecto Gutenberg™ y las futuras
+generaciones. Para obtener más información sobre la Fundación del Archivo Literario Proyecto Gutenberg y cómo sus esfuerzos y donaciones pueden ayudar, consulte las secciones 3 y 4 y la página de información de la Fundación en www.gutenberg.org.
+
+Sección 3. Información sobre la Fundación del Archivo Literario Proyecto Gutenberg
+
+La Fundación del Archivo Literario Proyecto Gutenberg es una corporación educativa sin fines de lucro, 501(c)(3), organizada bajo las leyes del estado de Mississippi y exenta de impuestos por el Servicio de Impuestos Internos (IRS). El número de identificación fiscal federal (EIN) de la Fundación es 64-6221541. Las contribuciones a la Fundación del Archivo Literario Proyecto Gutenberg son deducibles de impuestos en la medida máxima permitida por las leyes federales de EE. UU. y las leyes de su estado.
+
+La oficina principal de la Fundación se encuentra en Fairbanks, Alaska, con la siguiente dirección postal: Apartado de Correos 750175, Fairbanks, AK 99775. Sin embargo, sus voluntarios y empleados están distribuidos en numerosas ubicaciones. Su oficina administrativa se encuentra en 809 North 1500 West, Salt Lake City, UT 84116, teléfono (801) 596-1887. Encontrará enlaces de correo electrónico e información de contacto actualizada en el sitio web de la Fundación y en su página oficial: www.gutenberg.org/contact
+
+Para obtener información de contacto adicional:
+
+Dr. Gregory B. Newby
+Director Ejecutivo
+gbnewby@pglaf.org
+
+Sección 4. Información sobre donaciones a la Fundación Archivo Literario del Proyecto Gutenberg
+
+El Proyecto Gutenberg™ depende del amplio
+apoyo público y las donaciones, y no puede subsistir sin ellos, para llevar a cabo su misión de
+aumentar el número de obras de dominio público y con licencia que pueden distribuirse libremente en formato legible por máquina y accesibles mediante la más amplia
+variedad de dispositivos, incluidos los obsoletos. Muchas donaciones pequeñas
+(de $1 a $5,000) son particularmente importantes para mantener la exención de impuestos
+ante el IRS.
+
+La Fundación se compromete a cumplir con las leyes que regulan las organizaciones benéficas y las donaciones caritativas en los 50 estados de los Estados Unidos.
+Los requisitos de cumplimiento no son uniformes y requieren un
+esfuerzo considerable, mucho papeleo y numerosos gastos para cumplirlos y mantenerse al día.
+No solicitamos donaciones en lugares donde no hayamos recibido confirmación por escrito de cumplimiento. Para ENVIAR
+DONACIONES o consultar el estado de cumplimiento en cualquier estado, visite www.gutenberg.org/donate
+
+Si bien no podemos ni solicitamos contribuciones de estados donde no cumplimos con los requisitos de solicitud, no tenemos conocimiento de ninguna prohibición que impida aceptar donaciones no solicitadas de donantes en dichos estados que se comuniquen con nosotros para ofrecerse a donar.
+
+Agradecemos las donaciones internacionales, pero no podemos hacer declaraciones sobre el tratamiento fiscal de las donaciones recibidas fuera de Estados Unidos. Las leyes estadounidenses por sí solas son demasiado complejas para nuestro pequeño equipo.
+
+Consulte las páginas web del Proyecto Gutenberg para conocer los métodos y direcciones de donación actuales.
+También se aceptan donaciones de otras maneras, incluyendo cheques, pagos en línea y donaciones con tarjeta de crédito.
+Para donar, visite: www.gutenberg.org/donate
+
+Sección 5. Información general sobre las obras electrónicas del Proyecto Gutenberg™.
+
+El profesor Michael S. Hart fue el creador del Proyecto Gutenberg™, un concepto de biblioteca de obras electrónicas que podían compartirse libremente con cualquier persona. Durante cuarenta años, produjo y distribuyó libros electrónicos del Proyecto Gutenberg™ con una red informal de voluntarios.
+
+Los libros electrónicos del Proyecto Gutenberg™ suelen crearse a partir de varias ediciones impresas, las cuales, según se confirma, no están protegidas por derechos de autor en los EE. UU., a menos que se incluya un aviso de derechos de autor. Por lo tanto, no garantizamos que los libros electrónicos cumplan con ninguna edición impresa en particular.
+
+
+El profesor Michael S. Hart fue el creador del Proyecto Gutenberg™. La mayoría de la gente empieza por nuestra página web, que cuenta con el buscador principal del Proyecto Gutenberg:
+www.gutenberg.org
+
+Esta página web incluye información sobre el Proyecto Gutenberg™,
+incluyendo cómo hacer donaciones a la Fundación del Archivo Literario del Proyecto Gutenberg,
+cómo colaborar en la producción de nuestros nuevos libros electrónicos y cómo
+suscribirse a nuestro boletín informativo por correo electrónico para estar al tanto de las novedades.
+
