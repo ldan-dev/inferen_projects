@@ -1,23 +1,23 @@
-if (!require(here)) install.packages("here")
 library(here)
 
-# ------------------------------------------------------------------------------
-# PASO 1: LECTURA Y PROCESAMIENTO DEL TEXTO
-# ------------------------------------------------------------------------------
-# Definir rutas relativas al proyecto
-ruta_input  <- here("texto.txt")
-ruta_output <- here("limpio.txt")
+ruta_quijote <- here("IyM_Proyecto_Equipo_06","src", "quijote")
 
-# Verificar existencia del archivo
-if (!file.exists(ruta_input)) {
-  stop("Error: No se encontró 'texto.txt' en la raíz del proyecto.")
+# Archivos
+ruta_input  <- file.path(ruta_quijote, "texto.txt")
+ruta_output <- file.path(ruta_quijote, "limpio.txt")
+
+# Verificar si la carpeta existe
+if (!dir.exists(ruta_quijote)) {
+  stop("Error: La carpeta 'src/quijote/' no existe. Por favor, créala.")
 }
 
-cat("Procesando limpieza de datos...\n")
+# ------------------------------------------------------------------------------
+# PASO 1: LIMPIEZA
+# ------------------------------------------------------------------------------
+cat("Procesando limpieza desde:", ruta_input, "\n")
 texto_para_limpiar <- readLines(ruta_input, encoding = "UTF-8")
 texto_completo <- paste(texto_para_limpiar, collapse = " ")
 
-# Función de limpieza estricta
 limpiar_texto <- function(texto) {
   texto <- toupper(texto)
   texto <- chartr("ÁÉÍÓÚÜÑ", "AEIOUUN", texto)
@@ -27,12 +27,9 @@ limpiar_texto <- function(texto) {
   return(texto)
 }
 
-# Ejecutar limpieza
 limpio <- limpiar_texto(texto_completo)
-
-# Guardar copia limpia
 writeLines(limpio, ruta_output)
-cat("Archivo 'limpio.txt' creado exitosamente.\n")
+cat("Archivo guardado en:", ruta_output, "\n")
 
 # ------------------------------------------------------------------------------
 # PASO 2: CONSTRUCCIÓN DE LA MATRIZ DE TRANSICIÓN
@@ -42,11 +39,9 @@ cat("Construyendo matriz de transición...\n")
 alfabeto <- c(LETTERS, " ")
 caracteres_validos <- alfabeto
 
-# Inicializar matriz con 1 (Suavizado de Laplace)
 conteos_matriz <- matrix(1, nrow = 27, ncol = 27, 
                          dimnames = list(caracteres_validos, caracteres_validos))
 
-# Contar transiciones
 chars_corpus <- strsplit(limpio, "")[[1]]
 n_corpus <- length(chars_corpus)
 
@@ -58,7 +53,6 @@ for(i in 1:(n_corpus - 1)) {
   }
 }
 
-# Calcular log-probabilidades para el modelo
 prob_matriz <- conteos_matriz / rowSums(conteos_matriz)
 log_matriz <- log(prob_matriz)
 
