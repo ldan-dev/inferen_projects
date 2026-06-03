@@ -1,0 +1,10 @@
+================ RESULTADOS MCMC ================
+
+Texto Descifrado Final:
+LA PLUMA ES LA LENGUA DEL ALMA CUALES FUEREN LOS CONCEPTOS QUE EN ELLA SE ENGENDRAREN 
+
+Clave Encontrada (Cifrado -> Plano):
+A=T, B=B, C=F, D=U, E=R, F=H, G=O, H=A, I=I, J=G, K=S, L=J, M=C, N=K, O=V, P=M, Q=W, R=L, S=D, T=P, U=SPC, V=X, W=Q, X=E, Y=N, Z=Y, SPC=Z
+
+Score MCMC puro (Log-Likelihood): -166.6362 
+Score con corrección humana: -179.4566 

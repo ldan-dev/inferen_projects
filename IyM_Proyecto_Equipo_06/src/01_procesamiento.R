@@ -39,7 +39,7 @@ cat("Construyendo matriz de transición...\n")
 alfabeto <- c(LETTERS, " ")
 caracteres_validos <- alfabeto
 
-conteos_matriz <- matrix(1, nrow = 27, ncol = 27, 
+conteos_matriz <- matrix(0.01, nrow = 27, ncol = 27, 
                          dimnames = list(caracteres_validos, caracteres_validos))
 
 chars_corpus <- strsplit(limpio, "")[[1]]
